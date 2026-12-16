@@ -1,3 +1,6 @@
+1.1.10
+- "Log cleanup" renamed "Quest log cleanup"
+
 1.1.9
 - Alt-click gear in your bags or on your character to compare it
 

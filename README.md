@@ -30,11 +30,11 @@ QuestRoute shows information and advice; you do the actions yourself (see below 
 These are also in the game: **More > Tips** on the QuestRoute panel, or **Tips** beside your quest log.
 
 - **More >** at the end of the panel's tabs opens the Journal: Zones (where your XP per minute is best, with a
-  recommended box; click a column header to sort), Dungeons, Stats, and Log cleanup.
+  recommended box; click a column header to sort), Dungeons, Stats, and Quest log cleanup.
 - **Auto turn-in:** talking to an NPC accepts your route's quests and hands in finished ones. Hold **Shift** to do it
   yourself, or turn it off in Options > AddOns > QuestRoute.
-- With the **quest log** open, a small QuestRoute strip beside it opens Zones, Log cleanup and Tips.
-- **Log cleanup** shows which quests are safe to drop and why. Each Drop button drops one quest.
+- With the **quest log** open, a small QuestRoute strip beside it opens Zones, Quest log cleanup and Tips.
+- **Quest log cleanup** shows which quests are safe to drop and why. Each Drop button drops one quest.
 - **Alt-click** two pieces of gear (in your bags, on your character, or in the Gear or Bags list) to compare them
   side by side.
 - **Max per 1%** on the Gear tab is the most gold you'll pay for each 1% of upgrade. While leveling, gear gets

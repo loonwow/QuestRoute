@@ -244,7 +244,7 @@ do
     jb:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
         GameTooltip:SetText("Journal")
-        GameTooltip:AddLine("Zones, Dungeons, Stats and Log cleanup, in their own window", 1, 1, 1, true)
+        GameTooltip:AddLine("Zones, Dungeons, Stats, Quest log cleanup and Tips, in their own window", 1, 1, 1, true)
         GameTooltip:Show()
     end)
     jb:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -1715,7 +1715,7 @@ local function buildZoneWindow()
     cl:SetPoint("TOPRIGHT", -34, -14)
     cl.text = cl:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     cl.text:SetAllPoints() cl.text:SetJustifyH("RIGHT")
-    cl.text:SetText("|cff66ccffLog cleanup >|r")
+    cl.text:SetText("|cff66ccffQuest log cleanup >|r")
     cl:SetScript("OnClick", function() if R.ShowJournal then R.ShowJournal("cleanup", true) end end)
     -- column headers
     local x = 14
@@ -2247,7 +2247,7 @@ local TIPS = {
     { "Auto turn-in:", "talking to an NPC accepts your route's quests and hands in finished ones. Hold Shift to do it yourself, or turn it off in Options > AddOns > QuestRoute." },
     { "This journal:", "More > on the QuestRoute panel, or the QuestRoute box beside your quest log." },
     { "Zones:", "where your XP per minute is best. The recommended box is at the top." },
-    { "Log cleanup:", "quests that are safe to drop, and why. One Drop click drops one quest." },
+    { "Quest log cleanup:", "quests that are safe to drop, and why. One Drop click drops one quest." },
     { "Alt-click", "two pieces of gear (in your bags, on your character, or in the Gear or Bags list) to compare them." },
     { "Max per 1%", "(Gear tab): the most gold you'll pay per 1% of upgrade. Leveling gear is replaced fast, so cheap is usually better." },
     { "Open your bank once", "so the Gear tab knows what's in it." },
@@ -2283,7 +2283,7 @@ end
 -- One window for what isn't needed while questing: Zones, Dungeons, Stats, Log cleanup (tabs along the top).
 -- The main panel keeps Route, Gear and Bags. Drag to move, Escape or X to close. /qroute journal, zones, dungeons,
 -- stats, cleanup open it on that page.
-local JTABS = { { "zones", "Zones" }, { "dungeons", "Dungeons" }, { "stats", "Stats" }, { "cleanup", "Log cleanup" }, { "tips", "Tips" } }
+local JTABS = { { "zones", "Zones" }, { "dungeons", "Dungeons" }, { "stats", "Stats" }, { "cleanup", "Quest log cleanup" }, { "tips", "Tips" } }
 local jPage
 buildJournal = function()
     J = CreateFrame("Frame", "QuestRouteJournal", UIParent, "BackdropTemplate")
@@ -2394,7 +2394,7 @@ function R.ShowCleanupWindow() R.ShowJournal("cleanup") end
 -- A small QuestRoute strip on the outside edge of the game's quest log (the world map's quest list; the old-style
 -- quest log window on clients that have one): Zones, Log cleanup, Tips. It shows only while the quest log is open
 -- and only opens journal pages.
-local QL_BUTTONS = { { "zones", "Zones" }, { "cleanup", "Log cleanup" }, { "tips", "Tips" } }
+local QL_BUTTONS = { { "zones", "Zones" }, { "cleanup", "Quest log cleanup" }, { "tips", "Tips" } }
 local qlStrip
 local function buildQuestLogStrip()
     if qlStrip then return true end
