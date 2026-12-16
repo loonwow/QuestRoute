@@ -11,15 +11,15 @@ QuestRoute shows information and advice; you do the actions yourself (the one sh
 3. After that, new versions show up as Update in WowUp. `/reload` in game after updating.
 
 ## Addons it uses (Forever versions)
-- **Required:** Questie (with QuestieDB). The route, quests and objectives all come from its data.
-- **Recommended:** an auction house add-on. Without one, the Gear tab can't list auction house upgrades and bag
+- **<ins>Required:</ins>** **Questie** (with **QuestieDB**). The route, quests and objectives all come from its data.
+- **<ins>Recommended:</ins>** an **auction house add-on**. Without one, the Gear tab can't list auction house upgrades and bag
   items show no gold value.
-- **Strongly recommended:** TradeSkillMaster with the TSM desktop app, for near-live prices without having to scan
+- **<ins>Strongly recommended:</ins>** **TradeSkillMaster** with the **TSM desktop app**, for near-live prices without having to scan
   at the auction house.
-- **Recommended:** ForeverDungeonJournal. It feeds the Dungeons page (which dungeon is worth a run now for its
+- **<ins>Recommended:</ins>** **ForeverDungeonJournal**. It feeds the Dungeons page (which dungeon is worth a run now for its
   quests' XP and its loot, and which quests to grab before you go), the level 60 gear plan (dungeon drops), and
   keeps dungeons above your level out of the suggestions.
-- **Optional:** RestedXP Guides (the free version is enough). It gives flight times between flight masters and
+- **<ins>Optional:</ins>** **RestedXP Guides** (the free version is enough). It gives flight times between flight masters and
   its stat weights for judging gear from the start. Without it, QuestRoute finds flight masters through Questie,
   learns flight times as you fly, and uses its own stat weights. Planned: if you own a RestedXP guide, QuestRoute
   will use the guide's quest order as a hint, while still planning around your own quest log and where you are.
