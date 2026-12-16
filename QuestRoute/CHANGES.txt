@@ -1,49 +1,19 @@
-1.1.14
-- Bug reports: names with a space work; no "No player named" chat line when the receiver is offline (it retries later)
+## QuestRoute 1.1 (first shared version)
 
-1.1.13
-- Bug reports (off by default): send QuestRoute's errors to a character you name in the settings; the receiver sees them under Bug reports in the journal
+**Questing**
+- Live route and arrow from Questie's data, with one-line objectives in the tracker
+- Auto accept and hand-in of route quests (hold Shift to skip, or turn it off in the options)
+- Flight masters from Questie; flight times are learned as you fly
 
-1.1.12
-- Flight masters from Questie's data, so RestedXP is optional
-- Tracker tip to open a flight master's map once, when routes can't use flights yet
+**Journal** (More > on the panel, or the box beside your quest log)
+- Zones: where your XP per minute is best, with recommended zones at the top
+- Dungeons, Stats, Quest log cleanup and Tips
 
-1.1.11
-- Level 60 gear plan: hit is worth full value only up to the boss hit cap (9%)
-- Compare window: hit past your melee cap is "worth little while questing", not "nothing"
+**Gear**
+- Upgrades from the auction house (TradeSkillMaster or Auctionator) and from quest rewards
+- Alt-click two pieces of gear to compare them
+- The level 60 plan values hit up to the raid boss cap
 
-1.1.10
-- "Log cleanup" renamed "Quest log cleanup"
-
-1.1.9
-- Alt-click gear in your bags or on your character to compare it
-
-1.1.8
-- Shorter Tips page, auto turn-in first
-
-1.1.7
-- Zones, Log cleanup and Tips buttons beside the quest log
-
-1.1.6
-- Tips page in the journal (More > Tips)
-
-1.1.5
-- Auto-inspect is only on by default for ManaLog users
-
-1.1.4
-- Combat logging is only switched on by default for ManaLog users
-
-1.1.3
-- Auction prices from Auctionator when TradeSkillMaster isn't installed
-
-1.1.2
-- Update notice also works outside a group or guild: copies share their version number over a quiet chat channel
-
-1.1.1
-- In-game chat notice when a big update is out (heard from a guild or group member with a newer version)
-
-1.1.0 (first shared version)
-- Live questing route and arrow built from Questie's data; tracker with one-line objectives
-- Journal window (More > on the panel): Zones planner with recommended zones, Dungeons, Stats, Log cleanup
-- Gear tab: upgrades from the auction house and quest rewards, with a gold-per-1% value limit; alt-click two items to compare
-- Bags tab, flight-path and training tips, escort wait timing
+**Other**
+- A chat notice when a big update is out
+- Optional bug reports (see Options > AddOns > QuestRoute)
