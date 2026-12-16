@@ -35,7 +35,8 @@ These are also in the game: **More > Tips** on the QuestRoute panel, or **Tips**
   yourself, or turn it off in Options > AddOns > QuestRoute.
 - With the **quest log** open, a small QuestRoute strip beside it opens Zones, Log cleanup and Tips.
 - **Log cleanup** shows which quests are safe to drop and why. Each Drop button drops one quest.
-- **Alt-click** two items in the Gear or Bags list to compare them side by side.
+- **Alt-click** two pieces of gear (in your bags, on your character, or in the Gear or Bags list) to compare them
+  side by side.
 - **Max per 1%** on the Gear tab is the most gold you'll pay for each 1% of upgrade. While leveling, gear gets
   replaced quickly, so cheap upgrades are usually the better buy.
 - Quest rewards count as upgrades: the Gear tab won't tell you to buy a slot a quest in your log will fill.

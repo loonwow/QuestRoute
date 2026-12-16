@@ -2085,7 +2085,7 @@ local function buildCompare()
             GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
             local l = CMP.links[self.idx]
             if l then GameTooltip:SetHyperlink(l) GameTooltip:AddLine("Right-click: clear", 0.4, 0.8, 1)
-            else GameTooltip:SetText("Empty") GameTooltip:AddLine("Alt-click an item in the Gear or Bags list, or drop one from your bags here.", 1, 1, 1, true) end
+            else GameTooltip:SetText("Empty") GameTooltip:AddLine("Alt-click gear in your bags or in the Gear or Bags list, or drop one from your bags here.", 1, 1, 1, true) end
             GameTooltip:Show()
         end)
         b:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -2115,6 +2115,24 @@ local function buildCompare()
     CMP:Hide()
 end
 
+-- Alt-click a piece of gear in your bags (Blizzard's or Bagnon's) or on your character to add it to the comparison.
+-- A post-hook on the game's modified-click handler: it only reads the link, the click itself goes on as normal.
+-- Skipped while a trade, mail, vendor or auction window is open, where a modified click may mean something else.
+if hooksecurefunc and rawget(_G, "HandleModifiedItemClick") then
+    hooksecurefunc("HandleModifiedItemClick", function(link)
+        if not (IsAltKeyDown and IsAltKeyDown()) or (IsShiftKeyDown and IsShiftKeyDown())
+           or (IsControlKeyDown and IsControlKeyDown()) then return end
+        if type(link) ~= "string" or not link:find("item:", 1, true) then return end
+        for _, n in ipairs({ "TradeFrame", "MailFrame", "SendMailFrame", "MerchantFrame", "AuctionHouseFrame", "AuctionFrame" }) do
+            local f = rawget(_G, n)
+            if f and f.IsShown and f:IsShown() then return end
+        end
+        local equip = (C_Item and C_Item.IsEquippableItem) or rawget(_G, "IsEquippableItem")
+        if equip and not equip(link) then return end
+        if R.AddToCompare then pcall(R.AddToCompare, link) end
+    end)
+end
+
 --- add an item to the comparison (the first empty side, else it replaces the older one) and show it
 function R.AddToCompare(link)
     if not CMP then buildCompare() end
@@ -2137,7 +2155,7 @@ function R.ShowCompare(la, lb)
         for _, row in ipairs(CMP.rows) do row:Hide() end
         CMP.foot:ClearAllPoints()
         CMP.foot:SetPoint("TOPLEFT", CMP, "TOPLEFT", 14, -50)
-        CMP.foot:SetText("Alt-click an item in the Gear or Bags list (or drop one from your bags on a slot above) to add it. " ..
+        CMP.foot:SetText("Alt-click gear in your bags, on your character, or in the Gear or Bags list (or drop one on a slot above) to add it. " ..
             "Two items: they're compared side by side.")
         CMP:SetHeight(110)
         CMP:Show()
@@ -2230,7 +2248,7 @@ local TIPS = {
     { "This journal:", "More > on the QuestRoute panel, or the QuestRoute box beside your quest log." },
     { "Zones:", "where your XP per minute is best. The recommended box is at the top." },
     { "Log cleanup:", "quests that are safe to drop, and why. One Drop click drops one quest." },
-    { "Alt-click", "two items in the Gear or Bags list to compare them." },
+    { "Alt-click", "two pieces of gear (in your bags, on your character, or in the Gear or Bags list) to compare them." },
     { "Max per 1%", "(Gear tab): the most gold you'll pay per 1% of upgrade. Leveling gear is replaced fast, so cheap is usually better." },
     { "Open your bank once", "so the Gear tab knows what's in it." },
 }
