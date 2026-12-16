@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: QuestRoute
 ## Notes: Questing route, zone planner and gear helper, built on Questie. /qroute
-## Version: 1.1.19
+## Version: 1.2.0
 ## IconTexture: Interface\AddOns\QuestRoute\icon.png
 ## Author: QuestRoute (built with Claude)
 ## Dependencies: Questie
