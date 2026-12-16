@@ -23,8 +23,8 @@ QuestRoute shows information and advice; you do the actions yourself (the one sh
   keeps dungeons above your level out of the suggestions.
 - **<ins>Optional:</ins>** **RestedXP Guides** (the free version is enough). It gives flight times between flight masters and
   its stat weights for judging gear from the start. Without it, QuestRoute finds flight masters through Questie,
-  learns flight times as you fly, and uses its own stat weights. Planned: if you own a RestedXP guide, QuestRoute
-  will use the guide's quest order as a hint, while still planning around your own quest log and where you are.
+  learns flight times as you fly, and uses its own stat weights. It also uses the quest order of the RestedXP guides
+  you have as a hint, while still planning around your own quest log and where you are.
 
 ## Tips
 These are also in the game: **More > Tips** on the QuestRoute panel, or **Tips** beside your quest log.
