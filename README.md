@@ -60,7 +60,7 @@ sends. If you turn on bug reports (below), errors go the same way, only to the n
 
 ## Found a bug?
 - **Bug reports (off by default):** in Options > AddOns > QuestRoute, type the character name of whoever shared
-  QuestRoute with you (hint: PP Longcocking, revered Holy Paladin of the Light) under "Bug reports". Your copy then sends them QuestRoute's errors in the background, once
+  QuestRoute with you (hint: PP Longcocking, Revered Holy Paladin of the Light) under "Bug reports". Your copy then sends them QuestRoute's errors in the background, once
   per error, only while you're both online. Leave the name empty to send nothing.
 - Each report is stripped down to what's needed to fix it: the version, the file and line, and the error text
   (folder paths removed, item links turned into plain names, 200 characters at most). For example:
