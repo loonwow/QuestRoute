@@ -10,7 +10,10 @@ local format, floor, min, max, sqrt = string.format, math.floor, math.min, math.
 local function db()
     QuestRouteDB = QuestRouteDB or {}
     local d = QuestRouteDB
-    local defaults = { shown = true, list = true, pin = true, arrow = true, logging = true, elites = "auto", auto = true,
+    -- combat logging starts on only for ManaLog users (its data file is filled in); otherwise it would just fill
+    -- the disk with combat log files nobody reads
+    local defaults = { shown = true, list = true, pin = true, arrow = true, logging = type(QuestRoute_ManaLog) == "table",
+                       elites = "auto", auto = true,
                        tab = "route", scale = 1, arrowScale = 1, textScale = 1, alpha = 0.9 }
     for k, v in pairs(defaults) do if d[k] == nil then d[k] = v end end
     return d
