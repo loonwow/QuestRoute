@@ -67,4 +67,4 @@ sends. If you turn on bug reports (below), errors go the same way, only to the n
   - `1.1.13 | UI.lua:120: attempt to index a nil value (field 'step')`
   - `1.1.13 | Gear.lua:88: bad argument #1 to 'format' [Thorium Poleaxe]`
 - Or install BugSack or BugTabs: they catch errors quietly so you can copy the text.
-- It also really helps to know what you were doing when it happened, plus a screenshot if you grabbed one.
+- Also, it helps if you DM me a screenshot of what happened.
