@@ -1711,7 +1711,23 @@ do
     local queue, seenNow, hooked = {}, {}, false
     local function target()
         local n = QuestRouteDB and QuestRouteDB.reportTo
-        return (type(n) == "string" and n:match("%S")) and n:gsub("%s", "") or nil
+        n = type(n) == "string" and n:match("^%s*(.-)%s*$") or ""
+        return n ~= "" and n or nil
+    end
+    -- when that player isn't online the game says "No player named ... is currently playing": hide that line,
+    -- keep the report for later and wait 5 minutes before trying again
+    local lastSent, failedAt = nil, -1e9
+    if ChatFrame_AddMessageEventFilter then
+        ChatFrame_AddMessageEventFilter("CHAT_MSG_SYSTEM", function(_, _, msg)
+            local t = target()
+            if not (t and type(msg) == "string" and ERR_CHAT_PLAYER_NOT_FOUND_S) then return false end
+            if msg == format(ERR_CHAT_PLAYER_NOT_FOUND_S, t) then
+                failedAt = GetTime()
+                if lastSent then table.insert(queue, 1, lastSent) lastSent = nil end
+                return true
+            end
+            return false
+        end)
     end
     local function clean(msg)
         local s = tostring(msg or "")
@@ -1780,7 +1796,9 @@ do
         acc = 0
         if not target() then return end
         if R.err and R.err ~= lastErr then lastErr = R.err pcall(R.ReportError, R.err) end
+        if GetTime() - failedAt < 300 then return end
         local c = table.remove(queue, 1)
+        lastSent = c
         if c and C_ChatInfo and C_ChatInfo.SendAddonMessage then
             pcall(C_ChatInfo.SendAddonMessage, PREFIX, ver .. "|" .. c, "WHISPER", target())
         end

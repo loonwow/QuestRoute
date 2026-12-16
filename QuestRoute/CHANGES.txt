@@ -1,3 +1,6 @@
+1.1.14
+- Bug reports: names with a space work; no "No player named" chat line when the receiver is offline (it retries later)
+
 1.1.13
 - Bug reports (off by default): send QuestRoute's errors to a character you name in the settings; the receiver sees them under Bug reports in the journal
 

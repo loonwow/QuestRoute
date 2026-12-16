@@ -185,7 +185,7 @@ local function build()
     eb:SetAutoFocus(false)
     eb:SetMaxLetters(48)
     local function saveName(self)
-        local v = (self:GetText() or ""):gsub("%s", "")
+        local v = (self:GetText() or ""):match("^%s*(.-)%s*$") or ""
         R.db().reportTo = v ~= "" and v or nil
         if v ~= "" and R.ReportHook then R.ReportHook() end
         self:ClearFocus()
