@@ -27,6 +27,8 @@ QuestRoute shows information and advice; you do the actions yourself (see below 
   keeps dungeons above your level out of the suggestions.
 
 ## Tips
+These are also in the game: **More > Tips** on the QuestRoute panel (or `/qroute tips`).
+
 - **More >** at the end of the panel's tabs opens the Journal: Zones (where your XP per minute is best, with a
   recommended box; click a column header to sort), Dungeons, Stats, and Log cleanup.
 - **Log cleanup** shows which quests are safe to drop and why. Each Drop button drops one quest.

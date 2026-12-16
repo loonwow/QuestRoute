@@ -2222,11 +2222,55 @@ function R.ShowCompare(la, lb)
     CMP:Show()
 end
 
+-- ---------------------------------------------------------------------- tips ---
+-- A page of tips in the journal: things worth knowing that the panel doesn't say. Static text; nothing pops up.
+local TW
+local TIPS = {
+    { "More >", "at the end of the panel's tabs opens this journal: Zones, Dungeons, Stats, Log cleanup and Tips." },
+    { "Zones", "shows where your XP per minute is best, with a recommended box at the top. Click a column header to sort." },
+    { "Log cleanup", "shows which quests are safe to drop and why. Each Drop button drops one quest." },
+    { "Alt-click", "two items in the Gear or Bags list to compare them side by side." },
+    { "Max per 1%", "on the Gear tab is the most gold you'll pay for each 1% of upgrade. While leveling, gear is replaced quickly, so cheap upgrades are usually the better buy." },
+    { "Quest rewards", "count as upgrades: the Gear tab won't tell you to buy a slot a quest in your log will fill. Rewards you've seen in a quest window are remembered too." },
+    { "Bank and flight maps:", "open your bank once so the Gear tab knows what's in it. Without RestedXP, open a flight map once per continent so routes can use flights." },
+    { "Shift", "while talking to an NPC: accept or hand in quests yourself instead of automatically." },
+    { "Quest item button:", "give it a key in Key Bindings > AddOns > QuestRoute." },
+    { "Settings", "(minimap button, auto accept / hand-in and more): Options > AddOns > QuestRoute." },
+    { "It learns as you play:", "how long escort quests make you wait, flight times, rewards you've seen." },
+    { "Errors?", "BugSack or BugTabs keep them quietly so you can copy the text into a bug report." },
+}
+local function buildTipsWindow()
+    TW = CreateFrame("Frame", nil, J)
+    TW:SetPoint("TOPLEFT", J, "TOPLEFT", 0, -40) TW:SetPoint("RIGHT", J, "RIGHT", 0, 0)
+    TW:SetHeight(10)
+    TW.title = TW:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    TW.title:SetPoint("TOPLEFT", 14, -12)
+    TW.title:SetText("Tips")
+    TW.lines = {}
+    local prev = TW.title
+    for i, t in ipairs(TIPS) do
+        local fs = TW:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+        fs:SetJustifyH("LEFT") fs:SetWidth(580)
+        fs:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", 0, i == 1 and -10 or -7)
+        fs:SetText(format("|cffffd100%s|r %s", t[1], t[2]))
+        TW.lines[i] = fs
+        prev = fs
+    end
+    TW:Hide()
+end
+function R.RenderTips()
+    if not (TW and TW:IsVisible()) then return end
+    local top, last = TW:GetTop(), TW.lines[#TW.lines]
+    local h = (top and last:GetBottom()) and (top - last:GetBottom() + 16) or (40 + #TIPS * 30)
+    TW:SetHeight(h)
+    J:SetHeight(40 + h + 4)
+end
+
 -- ------------------------------------------------------------------ journal ---
 -- One window for what isn't needed while questing: Zones, Dungeons, Stats, Log cleanup (tabs along the top).
 -- The main panel keeps Route, Gear and Bags. Drag to move, Escape or X to close. /qroute journal, zones, dungeons,
 -- stats, cleanup open it on that page.
-local JTABS = { { "zones", "Zones" }, { "dungeons", "Dungeons" }, { "stats", "Stats" }, { "cleanup", "Log cleanup" } }
+local JTABS = { { "zones", "Zones" }, { "dungeons", "Dungeons" }, { "stats", "Stats" }, { "cleanup", "Log cleanup" }, { "tips", "Tips" } }
 local jPage
 buildJournal = function()
     J = CreateFrame("Frame", "QuestRouteJournal", UIParent, "BackdropTemplate")
@@ -2265,6 +2309,7 @@ buildJournal = function()
     line:SetPoint("TOPLEFT", J, "TOPLEFT", 10, -31) line:SetPoint("TOPRIGHT", J, "TOPRIGHT", -10, -31)
     buildZoneWindow()
     buildCleanupWindow()
+    buildTipsWindow()
     J:SetScript("OnShow", function() if R.RenderJournal then R.RenderJournal() end end)
     J:SetScript("OnHide", function() if R.JournalHosting then R.JournalHosting() end end)
     J:Hide()
@@ -2297,9 +2342,13 @@ function R.RenderJournal()
     end
     ZW:SetShown(jPage == "zones")
     CW:SetShown(jPage == "cleanup")
+    TW:SetShown(jPage == "tips")
     R.JournalHosting()
     if jPage == "zones" then R.RenderZoneWindow()
     elseif jPage == "cleanup" then R.RenderCleanup()
+    elseif jPage == "tips" then
+        R.RenderTips()
+        if C_Timer and C_Timer.After then C_Timer.After(0, R.RenderTips) end     -- text heights settle a frame later
     else
         -- the page draws as it does in the panel, but sizes the journal: top of the journal to its last line
         hostedFit = function(last)
@@ -2531,6 +2580,7 @@ SlashCmdList.QUESTROUTE = function(msg)
         end
         return
     elseif msg == "cleanup" or msg == "abandon" then if R.ShowCleanupWindow then R.ShowCleanupWindow() end return
+    elseif msg == "tips" or msg == "help" then R.ShowJournal("tips", true) return
     elseif msg == "autoinspect" then if R.ToggleAutoInspect then R.ToggleAutoInspect() end return
     elseif msg == "compare" then
         local links = {}

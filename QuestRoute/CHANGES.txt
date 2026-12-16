@@ -1,3 +1,6 @@
+1.1.6
+- Tips page in the journal (More > Tips)
+
 1.1.5
 - Auto-inspect is only on by default for ManaLog users
 
