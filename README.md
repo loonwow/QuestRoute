@@ -43,6 +43,8 @@ These are also in the game: **More > Tips** on the QuestRoute panel, or **Tips**
 - Hold **Shift** when talking to an NPC to accept or hand in quests yourself.
 - The quest item button (use the item a quest needs) can get a key: Key Bindings > AddOns > QuestRoute.
 - Settings, including the minimap button and auto accept / hand-in: Options > AddOns > QuestRoute.
+- QuestRoute never takes a flight for you. RestedXP has its own option to fly you automatically when you open a
+  flight master's map; if you don't want that, turn off its flight path automation in RestedXP's settings.
 - The route improves as you play: it learns things like how long escort quests make you wait.
 
 ## Made with Blizzard's rules in mind
