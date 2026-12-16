@@ -1805,3 +1805,87 @@ do
     end)
     R.CleanError = clean            -- (for the test harness)
 end
+
+-- ------------------------------------------------- quest order from your own guides ---
+-- If RestedXP is installed, the quest order of the guides it has loaded for you (the free ones, and any you own) is
+-- read in game and used as a hint for the route, the same way the shared copy's built-in list would be. Nothing is
+-- saved outside this PC. The route still plans around your own quest log and where you are.
+-- Runs once per session, a guide per frame, out of combat; the result is kept (per faction) until RestedXP's guide
+-- list changes. When QuestRoute already has a built-in list (KB.lua), this only checks how well the two agree.
+do
+    local A, fac
+    local function shippedKB() local k = R.KB and R.KB[fac] return (k and next(k)) and k or nil end
+    local function guideKey(gl)
+        local GetMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or rawget(_G, "GetAddOnMetadata")
+        return (GetMeta and GetMeta("RXPGuides", "Version") or "?") .. ":" .. #gl
+    end
+    local function levels(g)
+        local a, b = tostring(g.name or ""):match("^(%d+)%-(%d+)")
+        return tonumber(a) or 99, tonumber(b) or tonumber(a) or 99
+    end
+    local function apply(kb, list)
+        if shippedKB() then return end                      -- the built-in list stays in charge
+        R.KB = R.KB or {}
+        R.KB_GUIDES = R.KB_GUIDES or {}
+        R.KB[fac], R.KB_GUIDES[fac] = kb, list
+        R.kb = kb
+        if R.MarkDirty then R.MarkDirty() end
+    end
+    local co
+    local function build()
+        local gl = {}
+        for _, g in pairs(A.guides) do
+            if type(g) == "table" and not g.empty and g.name and levels(g) < 99 then gl[#gl + 1] = g end
+        end
+        table.sort(gl, function(a, b)
+            local x, y = levels(a), levels(b)
+            if x ~= y then return x < y end
+            return tostring(a.name) < tostring(b.name)
+        end)
+        local key = guideKey(gl)
+        QuestRouteDB = QuestRouteDB or {}
+        QuestRouteDB.kbCache = QuestRouteDB.kbCache or {}
+        local c = QuestRouteDB.kbCache[fac]
+        if c and c.key == key and c.kb then apply(c.kb, c.list) return end
+        local kb, list, order = {}, {}, 0
+        for _, g in ipairs(gl) do
+            local lo, hi = levels(g)
+            local full = g
+            if not g.steps and A.FetchGuide then
+                local ok, f = pcall(A.FetchGuide, A, g)
+                if ok and type(f) == "table" then full = f end
+            end
+            for _, st in ipairs(type(full.steps) == "table" and full.steps or {}) do
+                for _, e in ipairs(type(st.elements) == "table" and st.elements or {}) do
+                    if e.tag == "accept" and type(e.questId) == "number" and not kb[e.questId] then
+                        order = order + 1
+                        kb[e.questId] = { lo, order }
+                    end
+                end
+            end
+            list[#list + 1] = { lo, hi, (tostring(g.name):gsub("^%d+%-%d+%s*", "")) }
+            coroutine.yield()
+        end
+        -- how well this agrees with the built-in list, if there is one (checked on the PC that has both)
+        local ship, n, both = shippedKB(), 0, 0
+        for id in pairs(kb) do n = n + 1 if ship and ship[id] then both = both + 1 end end
+        QuestRouteDB.kbRuntime = { at = time(), guides = #gl, quests = n, inShipped = ship and both or nil }
+        QuestRouteDB.kbCache[fac] = { key = key, kb = kb, list = list }
+        apply(kb, list)
+    end
+    local f = CreateFrame("Frame")
+    local wait = 30
+    f:SetScript("OnUpdate", function(self, el)
+        if wait > 0 then wait = wait - el return end
+        if InCombatLockdown and InCombatLockdown() then return end
+        if not co then
+            A = rawget(_G, "RXP")
+            fac = UnitFactionGroup("player")
+            if not (type(A) == "table" and type(A.guides) == "table") then self:SetScript("OnUpdate", nil) return end
+            co = coroutine.create(build)
+        end
+        local ok, err = coroutine.resume(co)
+        if not ok then R.err = "guide order: " .. tostring(err) end
+        if coroutine.status(co) == "dead" then self:SetScript("OnUpdate", nil) end
+    end)
+end

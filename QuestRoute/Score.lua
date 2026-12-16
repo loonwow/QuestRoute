@@ -660,7 +660,12 @@ function R.ScoreBreakdown(link, slot)
             if RATING[k] then name = "% " .. (k:find("CRIT") and "crit" or "hit") end
             if k == "QR_WEAPON_SPEED" then name = "DPS from weapon speed (Holy Strike, Seal of Command)" end
             if k == "QR_EXPERTISE" then name = "Less dodged and parried (%)" end
-            lines[#lines + 1] = { name, diff, diff * wt }
+            -- the game can list one stat under two names (e.g. arcane resistance): show it once
+            local dup = false
+            for _, l in ipairs(lines) do
+                if l[1]:lower() == name:lower() then dup = true if math.abs(diff * wt) > math.abs(l[3]) then l[3] = diff * wt end break end
+            end
+            if not dup then lines[#lines + 1] = { name, diff, diff * wt } end
         end
     end
     table.sort(lines, function(a, b) return math.abs(a[3]) > math.abs(b[3]) end)

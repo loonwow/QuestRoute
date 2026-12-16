@@ -12,7 +12,7 @@ local CHECKS = {
     { "pin",     "Put a map pin on the next step" },
     { "locked",  "Lock the panel and arrow in place" },
     { "auto",    "Auto accept and hand in route quests (hold Shift to do it yourself)" },
-    { "logging", "Keep combat logging on (for ManaLog)" },
+    { "logging", "Keep combat logging on (for combat log tools)" },
     { "eliteAll","Show every elite quest, not just ones you can solo" },
     { "shop",    "Open a shopping list for the gear plan at the auction house" },
     { "heavyOnly", "Melee specs (Ret, Prot...): only suggest plate or your heaviest armor" },

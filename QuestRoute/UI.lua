@@ -188,7 +188,7 @@ restBar:SetColorTexture(0.25, 0.45, 0.9, 0.55)
 restBar:SetPoint("TOPLEFT") restBar:SetPoint("BOTTOMLEFT")
 
 -- tabs
-local TABS = { { "route", "Route" }, { "gear", "Gear" }, { "bags", "Bags" }, { "dungeons", "Dungeons", true }, { "stats", "Stats", true } }
+local TABS = { { "route", "Route" }, { "gear", "Gear" }, { "bags", "Vendor/AH" }, { "dungeons", "Dungeons", true }, { "stats", "Stats", true } }
 tabButtons = {}
 local pages = {}
 tabBar = CreateFrame("Frame", nil, panel)
@@ -1714,7 +1714,7 @@ local function buildZoneWindow()
     ZW.sub:SetPoint("TOPLEFT", ZW.title, "BOTTOMLEFT", 0, -3)
     ZW.sub:SetText("XP per minute includes travel. Grey and dungeon quests aren't counted. Click a column to sort.")
     local cl = CreateFrame("Button", nil, ZW)
-    cl:SetSize(90, 16)
+    cl:SetSize(160, 16)
     cl:SetPoint("TOPRIGHT", -34, -14)
     cl.text = cl:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     cl.text:SetAllPoints() cl.text:SetJustifyH("RIGHT")
@@ -2060,7 +2060,7 @@ local function buildCompare()
     close:SetPoint("TOPRIGHT", -2, -2)
     CMP.title = CMP:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     CMP.title:SetPoint("TOPLEFT", 14, -12) CMP.title:SetText("Compare")
-    -- the two items: alt-click one in the Gear or Bags list, or drop one from your bags onto a slot
+    -- the two items: alt-click one in the Gear or Vendor/AH list, or drop one from your bags onto a slot
     CMP.slots = {}
     for i = 1, 2 do
         local b = CreateFrame("Button", nil, CMP)
@@ -2088,7 +2088,7 @@ local function buildCompare()
             GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
             local l = CMP.links[self.idx]
             if l then GameTooltip:SetHyperlink(l) GameTooltip:AddLine("Right-click: clear", 0.4, 0.8, 1)
-            else GameTooltip:SetText("Empty") GameTooltip:AddLine("Alt-click gear in your bags or in the Gear or Bags list, or drop one from your bags here.", 1, 1, 1, true) end
+            else GameTooltip:SetText("Empty") GameTooltip:AddLine("Alt-click gear in your bags or in the Gear or Vendor/AH list, or drop one from your bags here.", 1, 1, 1, true) end
             GameTooltip:Show()
         end)
         b:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -2158,7 +2158,7 @@ function R.ShowCompare(la, lb)
         for _, row in ipairs(CMP.rows) do row:Hide() end
         CMP.foot:ClearAllPoints()
         CMP.foot:SetPoint("TOPLEFT", CMP, "TOPLEFT", 14, -50)
-        CMP.foot:SetText("Alt-click gear in your bags, on your character, or in the Gear or Bags list (or drop one on a slot above) to add it. " ..
+        CMP.foot:SetText("Alt-click gear in your bags, on your character, or in the Gear or Vendor/AH list (or drop one on a slot above) to add it. " ..
             "Two items: they're compared side by side.")
         CMP:SetHeight(110)
         CMP:Show()
@@ -2252,7 +2252,7 @@ local TIPS = {
     { "This journal:", "More > on the QuestRoute panel, or the QuestRoute box beside your quest log." },
     { "Zones:", "where your XP per minute is best. The recommended box is at the top." },
     { "Quest log cleanup:", "quests that are safe to drop, and why. One Drop click drops one quest." },
-    { "Alt-click", "two pieces of gear (in your bags, on your character, or in the Gear or Bags list) to compare them." },
+    { "Alt-click", "two pieces of gear (in your bags, on your character, or in the Gear or Vendor/AH list) to compare them." },
     { "Max per 1%", "(Gear tab): the most gold you'll pay per 1% of upgrade. Leveling gear is replaced fast, so cheap is usually better." },
     { "Open your bank once", "so the Gear tab knows what's in it." },
     { "Found a bug?", "Options > AddOns > QuestRoute > Bug reports: type the name of whoever shared QuestRoute with you, and your errors reach them quietly." },

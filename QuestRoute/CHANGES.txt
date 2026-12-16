@@ -1,3 +1,8 @@
+## QuestRoute 1.1.17
+- The Bags tab is now called Vendor/AH
+- Uses the quest order of your own RestedXP guides as a hint, if you have RestedXP
+- Small fixes in the compare window and the Zones page
+
 ## QuestRoute 1.1.16
 - New QuestRoute icon in the add-on list and on the minimap button
 
