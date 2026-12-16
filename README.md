@@ -6,9 +6,10 @@ quest rewards), a bag helper, and a journal with a zone planner, dungeons, stats
 QuestRoute shows information and advice; you do the actions yourself (the one shortcut, auto turn-in, is explained below).
 
 ## Install with WowUp
-1. WowUp 2.24.1 or newer, with your WoW Forever install selected.
-2. Get Addons > Install from URL > paste `https://github.com/loonwow/QuestRoute` > Install.
-3. After that, new versions show up as Update in WowUp. `/reload` in game after updating.
+1. Open WowUp (version 2.24.1 or newer) and pick your **World of Warcraft: Forever** install in the box at the top.
+2. Click **Get Addons** on the left, then **Install from URL** near the top right.
+3. Paste `https://github.com/loonwow/QuestRoute`, click **Import**, then **Install**.
+4. From then on, new versions show up as **Update** in WowUp's My Addons list. Type `/reload` in game after updating.
 
 ## Addons it uses (Forever versions)
 - **Required:** Questie (with QuestieDB). The route, quests and objectives all come from its data.
