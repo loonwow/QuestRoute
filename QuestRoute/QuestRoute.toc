@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: QuestRoute
 ## Notes: Live questing route from Questie's data and your RestedXP guides. /qroute
-## Version: 1.1.6
+## Version: 1.1.7
 ## Author: QuestRoute (built with Claude)
 ## Dependencies: Questie
 ## OptionalDeps: QuestieDB, RXPGuides, Details, TradeSkillMaster, Auctionator, ForeverDungeonJournal, Bagnon

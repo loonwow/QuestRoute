@@ -2228,6 +2228,7 @@ local TW
 local TIPS = {
     { "More >", "at the end of the panel's tabs opens this journal: Zones, Dungeons, Stats, Log cleanup and Tips." },
     { "Zones", "shows where your XP per minute is best, with a recommended box at the top. Click a column header to sort." },
+    { "Quest log:", "with it open, the QuestRoute strip beside it opens Zones, Log cleanup and Tips." },
     { "Log cleanup", "shows which quests are safe to drop and why. Each Drop button drops one quest." },
     { "Alt-click", "two items in the Gear or Bags list to compare them side by side." },
     { "Max per 1%", "on the Gear tab is the most gold you'll pay for each 1% of upgrade. While leveling, gear is replaced quickly, so cheap upgrades are usually the better buy." },
@@ -2376,6 +2377,53 @@ function R.ShowJournal(page, keepOpen)
 end
 function R.ShowZoneWindow() R.ShowJournal("zones") end
 function R.ShowCleanupWindow() R.ShowJournal("cleanup") end
+
+-- ------------------------------------------------------- quest log buttons ---
+-- A small QuestRoute strip on the outside edge of the game's quest log (the world map's quest list; the old-style
+-- quest log window on clients that have one): Zones, Log cleanup, Tips. It shows only while the quest log is open
+-- and only opens journal pages.
+local QL_BUTTONS = { { "zones", "Zones" }, { "cleanup", "Log cleanup" }, { "tips", "Tips" } }
+local qlStrip
+local function buildQuestLogStrip()
+    if qlStrip then return true end
+    local host = rawget(_G, "QuestMapFrame") or rawget(_G, "QuestLogFrame")
+    local edge = rawget(_G, "QuestMapFrame") and rawget(_G, "WorldMapFrame") or host
+    if not (host and edge) then return false end
+    qlStrip = CreateFrame("Frame", nil, host, "BackdropTemplate")    -- a child of the quest list: shown with it
+    qlStrip:SetPoint("TOPLEFT", edge, "TOPRIGHT", 2, -26)
+    qlStrip:SetFrameStrata("HIGH")
+    qlStrip:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+                          edgeSize = 12, insets = { left = 3, right = 3, top = 3, bottom = 3 } })
+    qlStrip:SetBackdropColor(0.06, 0.06, 0.09, 0.95)
+    qlStrip:SetBackdropBorderColor(BORDER[1], BORDER[2], BORDER[3], 1)
+    local head = qlStrip:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    head:SetPoint("TOPLEFT", 8, -7)
+    head:SetText("QuestRoute")
+    local width, prev = head:GetStringWidth(), head
+    for i, t in ipairs(QL_BUTTONS) do
+        local b = CreateFrame("Button", nil, qlStrip)
+        b:SetHeight(18)
+        b.text = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        b.text:SetPoint("LEFT", 0, 0) b.text:SetText(t[2])
+        b:SetWidth(b.text:GetStringWidth() + 4)
+        b:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", 0, i == 1 and -4 or -1)
+        local hl = b:CreateTexture(nil, "HIGHLIGHT") hl:SetColorTexture(1, 1, 1, 0.08) hl:SetAllPoints()
+        b:SetScript("OnClick", function() R.ShowJournal(t[1], true) end)
+        width = max(width, b:GetWidth())
+        prev = b
+    end
+    qlStrip:SetSize(width + 16, 7 + 12 + 4 + #QL_BUTTONS * 19 + 8)
+    return true
+end
+do
+    local f = CreateFrame("Frame")
+    f:RegisterEvent("PLAYER_LOGIN")
+    f:RegisterEvent("ADDON_LOADED")
+    f:SetScript("OnEvent", function(self, event)
+        local ok, done = pcall(buildQuestLogStrip)
+        if ok and done then self:UnregisterAllEvents() end
+    end)
+end
 
 -- ------------------------------------------------------------- refreshing ---
 local function header()
