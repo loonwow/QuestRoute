@@ -928,7 +928,7 @@ local gearOpen = {}     -- slot key -> showing its alternatives
 local gearFoot = GP:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
 gearFoot:SetJustifyH("LEFT")
 gearFoot:SetWordWrap(true)
-gearFoot:SetText("|cff33ff33Green|r buy now  -  |cffffd100Gold|r a quest in your log rewards it  -  |cffff7777Red|r save up  -  Gray: later level. The auction house opens a shopping list for the green ones. Prices: TSM lowest buyout.")
+gearFoot:SetText("|cff33ff33Green|r buy now  -  |cffffd100Gold|r a quest in your log rewards it  -  |cffff7777Red|r save up  -  Gray: later level. The auction house opens a shopping list for the green ones. Prices: lowest listing (TradeSkillMaster, or Auctionator's last scan).")
 local rescan = CreateFrame("Button", nil, GP, "UIPanelButtonTemplate")
 rescan:SetSize(70, 18)
 rescan:SetText("Rescan")
@@ -2146,7 +2146,7 @@ function R.ShowCompare(la, lb)
         local ratio, slot, _, gain = R.CompareToWorn(link)
         local _, lines = R.ScoreBreakdown(link, nil)
         local id = tonumber(link:match("item:(%d+)"))
-        local cost = id and R.GearPrice and TSM_API and R.GearPrice(id) or nil
+        local cost = id and R.GearPrice and R.HasPrices and R.HasPrices() and R.GearPrice(id) or nil
         local hit = R.ItemStats and (R.ItemStats(link) or {}).ITEM_MOD_HIT_RATING_SHORT or 0
         local color = quality and ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[quality] and ITEM_QUALITY_COLORS[quality].hex or WHITE
         return { name = name and (color .. name .. "|r") or link, gain = gain, slot = slot, lines = lines or {}, cost = cost, hit = hit or 0,

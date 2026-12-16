@@ -96,7 +96,7 @@ local function makeRow(i)
         local link = e.listing and e.listing.link or e.pick.item.link
         if link then GameTooltip:SetHyperlink(link) end
         GameTooltip:AddLine(" ")
-        GameTooltip:AddLine(format("Planned at %s (TSM lowest buyout)", money(e.pick.item.cost)), 0.7, 0.7, 0.7)
+        GameTooltip:AddLine(format("Planned at %s (%s lowest price)", money(e.pick.item.cost), R.HasPrices and R.HasPrices() or "auction"), 0.7, 0.7, 0.7)
         if e.note then GameTooltip:AddLine(e.note, 1, 0.8, 0.3, true) end
         GameTooltip:Show()
     end)

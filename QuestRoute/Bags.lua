@@ -62,10 +62,8 @@ local function stillNeeded(itemId)
     return false
 end
 
-local function tsmValue(id)
-    if not (TSM_API and TSM_API.GetCustomPriceValue) then return nil end
-    local ok, v = pcall(TSM_API.GetCustomPriceValue, "DBMinBuyout", "i:" .. id)
-    if ok and type(v) == "number" and v > 0 then return v end
+local function tsmValue(id)          -- auction price: TradeSkillMaster's lowest listing, or Auctionator's
+    return R.GearPrice and R.GearPrice(id, "DBMinBuyout") or nil
 end
 
 -- true when you would not wear it: worse than what you have, or not for your class; nil when it can't be told

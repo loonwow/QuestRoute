@@ -12,8 +12,11 @@ QuestRoute only shows information and advice. You do every action yourself.
 
 ## Addons it uses (Forever versions)
 - **Required:** Questie (with QuestieDB).
-- **Strongly recommended:** TradeSkillMaster, plus the TSM desktop app for price data. Without it the Gear tab
-  can't list auction house upgrades and bag items show no gold value.
+- **Recommended:** an auction house add-on for price data: TradeSkillMaster or Auctionator. Without one, the Gear
+  tab can't list auction house upgrades and bag items show no gold value. With Auctionator, prices come from your
+  own scans at the auction house.
+- **Strongly recommended:** TradeSkillMaster with the TSM desktop app, for near-live prices without having to scan
+  at the auction house.
 - **Recommended:** RestedXP Guides: flight times and stat weights right away. Without it QuestRoute learns flight
   masters as you open flight maps and uses its own stat weights.
 - **Optional:** Bagnon, Details, ForeverDungeonJournal (Dungeons page), BugSack or BugTabs (to copy errors).

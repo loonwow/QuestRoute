@@ -71,7 +71,7 @@ end)
 function R.OffSpecStart()
     local spec = R.OtherSpec and R.OtherSpec()
     if not spec then off.state, off.why = "blocked", "no other spec" return false end
-    if not (TSM_API and R.GEAR_IDS) then off.state, off.why = "blocked", "needs TradeSkillMaster" return false end
+    if not (R.HasPrices and R.HasPrices() and R.GEAR_IDS) then off.state, off.why = "blocked", "needs auction prices (TradeSkillMaster or Auctionator)" return false end
     local set, w = R.BestOwnedSet(spec)
     if not set then off.state, off.why = "blocked", "no weights for " .. spec return false end
     weights = w

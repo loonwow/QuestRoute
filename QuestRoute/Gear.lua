@@ -23,8 +23,17 @@ R.GearScan = scan
 local function reserve() return ((QuestRouteDB and QuestRouteDB.gearReserve) or 10) * 10000 end
 
 -- what is missing for the gear list, if anything
+-- auction prices: TradeSkillMaster first (with its desktop app the data is near-live), else Auctionator (prices from
+-- your own scans at the auction house)
+local function auctionator()
+    local A = rawget(_G, "Auctionator")
+    return A and A.API and A.API.v1 and A.API.v1.GetAuctionPriceByItemID and A.API.v1 or nil
+end
+function R.HasPrices()
+    return (TSM_API and TSM_API.GetCustomPriceValue) and "TradeSkillMaster" or (auctionator() and "Auctionator") or nil
+end
 function R.GearReady()
-    if not (TSM_API and TSM_API.GetCustomPriceValue) then return false, "TradeSkillMaster isn't loaded" end
+    if not R.HasPrices() then return false, "no auction prices: install TradeSkillMaster or Auctionator" end
     if not R.Weights() then return false, "no stat weights for your class and level (they come with RestedXP)" end
     return true
 end
@@ -33,9 +42,17 @@ end
 function R.GearPriceSource()
     return (QuestRouteDB and QuestRouteDB.gearPrice == "market") and "DBMarket" or "DBMinBuyout"
 end
-local function price(id)
-    local ok, v = pcall(TSM_API.GetCustomPriceValue, R.GearPriceSource(), "i:" .. id)
-    if ok and type(v) == "number" and v > 0 then return v end
+local function price(id, source)
+    if TSM_API and TSM_API.GetCustomPriceValue then
+        local ok, v = pcall(TSM_API.GetCustomPriceValue, source or R.GearPriceSource(), "i:" .. id)
+        if ok and type(v) == "number" and v > 0 then return v end
+        return nil
+    end
+    local A = auctionator()
+    if A then
+        local ok, v = pcall(A.GetAuctionPriceByItemID, "QuestRoute", id)
+        if ok and type(v) == "number" and v > 0 then return v end
+    end
 end
 
 R.GearPrice = price

@@ -16,7 +16,7 @@ local CHECKS = {
     { "eliteAll","Show every elite quest, not just ones you can solo" },
     { "shop",    "Open a shopping list for the gear plan at the auction house" },
     { "heavyOnly", "Melee specs (Ret, Prot...): only suggest plate or your heaviest armor" },
-    { "marketPrice", "Price gear at TSM's market value (one odd listing can't skew it)" },
+    { "marketPrice", "Price gear at TSM's market value (one odd listing can't skew it; TradeSkillMaster only)" },
     { "minimapShow", "Show the minimap button" },
 }
 

@@ -1,3 +1,6 @@
+1.1.3
+- Auction prices from Auctionator when TradeSkillMaster isn't installed
+
 1.1.2
 - Update notice also works outside a group or guild: copies share their version number over a quiet chat channel
 
