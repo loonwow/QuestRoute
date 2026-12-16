@@ -1,8 +1,8 @@
 -- Gear shopping list at the auction house.
 -- When you open the auction house, a small window lists the upgrades in your gear plan. QuestRoute
 -- looks each one up (reading listings only) and shows the cheapest listing that is still the upgrade it
--- planned. Buying is always yours: one click on Buy, then one click on Confirm, buys one listing.
--- Nothing is bought, bid on or queued without your two clicks.
+-- planned. QuestRoute never buys: shift-click a row to search the item in the auction house's own window,
+-- and buy it there yourself.
 local ADDON, R = ...
 local format, floor, min, max = string.format, math.floor, math.min, math.max
 
@@ -55,7 +55,7 @@ findAll:SetText("Find all")
 local foot = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
 foot:SetJustifyH("LEFT")
 foot:SetPoint("RIGHT", f, "RIGHT", -10, 0)
-foot:SetText("Find, then Buy, then Confirm (with the price) buys one listing. Each button waits a moment before it can be clicked. Bought items arrive in your mailbox.")
+foot:SetText("|cffa0a0a0Shift-click an item to search for it in the auction house.|r")
 
 -- ------------------------------------------------------------------- state ---
 local list = {}          -- { pick, state, listing = { auctionID, price, link, value }, note }
@@ -75,11 +75,8 @@ local function makeRow(i)
     r:SetPoint("RIGHT", -10, 0)
     if i == 1 then r:SetPoint("TOP", sub, "BOTTOM", 0, -8) else r:SetPoint("TOP", rows[i - 1], "BOTTOM", 0, -2) end
     r.icon = r:CreateTexture(nil, "ARTWORK") r.icon:SetSize(18, 18) r.icon:SetPoint("LEFT")
-    r.buy = CreateFrame("Button", nil, r, "UIPanelButtonTemplate")
-    r.buy:SetSize(96, 18)
-    r.buy:SetPoint("RIGHT")
     r.price = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    r.price:SetPoint("RIGHT", r.buy, "LEFT", -6, 0)
+    r.price:SetPoint("RIGHT")
     r.price:SetJustifyH("RIGHT")
     r.name = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     r.name:SetPoint("LEFT", r.icon, "RIGHT", 5, 0)
@@ -98,10 +95,27 @@ local function makeRow(i)
         GameTooltip:AddLine(" ")
         GameTooltip:AddLine(format("Planned at %s (%s lowest price)", money(e.pick.item.cost), R.HasPrices and R.HasPrices() or "auction"), 0.7, 0.7, 0.7)
         if e.note then GameTooltip:AddLine(e.note, 1, 0.8, 0.3, true) end
+        GameTooltip:AddLine("Shift-click: search for it in the auction house", 0.4, 0.8, 1)
         GameTooltip:Show()
     end)
     hover:SetScript("OnLeave", function() GameTooltip:Hide() end)
-    r.buy:SetScript("OnClick", function() if r.entry then R.ShopClick(r.entry) end end)
+    -- shift-click: the item's name into the auction house search box (or a link into chat), like in your bags
+    hover:SetScript("OnMouseUp", function(_, button)
+        local e = r.entry
+        if not (e and button == "LeftButton" and IsShiftKeyDown and IsShiftKeyDown()) then return end
+        local link = e.listing and e.listing.link or e.pick.item.link
+        if not link then return end
+        local name = ((C_Item and C_Item.GetItemInfo) or GetItemInfo)(link) or link:match("%[(.-)%]")
+        local AHF = rawget(_G, "AuctionHouseFrame")
+        local box = AHF and AHF:IsShown() and AHF.SearchBar and AHF.SearchBar.SearchBox
+        if box and name then
+            box:SetText(name)
+            box:SetFocus()
+            box:HighlightText(0, 0)
+        elseif ChatEdit_InsertLink then
+            ChatEdit_InsertLink(link)
+        end
+    end)
     rows[i] = r
     return r
 end
@@ -163,31 +177,10 @@ local function readResults(id)
     end
 end
 
--- ------------------------------------------------------------------ buying ---
---- Buy is two clicks: the first arms the button, the second (Confirm) places one buyout.
---- PlaceBid needs your click; QuestRoute never calls it any other way.
-R.SHOP_SETTLE = 1.5     -- seconds Buy and Confirm stay greyed after they appear, so a quick double click can't buy
-local function settling(e) return (e.state == "found" or e.state == "pricey" or e.state == "confirm")
-    and GetTime() - (e.changedAt or 0) < R.SHOP_SETTLE end
+-- ----------------------------------------------------------------- clicking ---
+--- the list only shows prices; buying is done in the auction house's own window (shift-click a row to search it)
 function R.ShopClick(e)
-    if settling(e) then return end
-    if e.state == "found" or e.state == "pricey" then
-        if not e.listing then return end
-        if e.listing.price > (GetMoney() or 0) then e.note = "Not enough gold." render() return end
-        local budget = R.GearSpendable and R.GearSpendable() or GetMoney()
-        if e.listing.price > budget then e.note = "Over your budget (see the Gear tab)." end
-        e.state = "confirm"
-        e.armedAt = GetTime()
-    elseif e.state == "confirm" then
-        if GetTime() - (e.armedAt or 0) > 10 then e.state = "found" render() return end   -- went stale
-        if InCombatLockdown() then return end
-        pendingBuy = { entry = e, price = e.listing.price, money = GetMoney(), at = GetTime() }
-        e.state = "buying"
-        local ok, err = pcall(AH.PlaceBid, e.listing.auctionID, e.listing.price)
-        if not ok then e.state, e.note, pendingBuy = "found", "Couldn't buy: " .. tostring(err), nil end
-    elseif e.state == "idle" or e.state == "none" or e.state == "error" then
-        search(e)
-    end
+    if e.state == "idle" or e.state == "none" or e.state == "error" then search(e) end
     render()
 end
 
@@ -201,8 +194,6 @@ local function bought(e)
 end
 
 -- --------------------------------------------------------------------- drawing ---
-local LABEL = { idle = "Find", searching = "...", found = "Buy", pricey = "Buy", confirm = "|cffff5555Confirm|r",
-                buying = "...", bought = "Done", none = "Retry", error = "Retry" }
 
 render = function()
     local spend = R.GearSpendable and R.GearSpendable() or 0
@@ -223,13 +214,6 @@ render = function()
         else
             r.price:SetText("|cffa0a0a0" .. ((e.state == "none" and "none") or (e.state == "searching" and "looking...") or money(it.cost)) .. "|r")
         end
-        if e.state ~= e.lastState then e.lastState, e.changedAt = e.state, GetTime() end
-        local label = LABEL[e.state] or "Find"
-        if e.state == "confirm" and p and p >= 10000 then label = format("|cffff5555Confirm %dg|r", math.floor(p / 10000)) end
-        r.buy:SetText(label)
-        local wait = settling(e)
-        r.buy:SetEnabled(not wait and e.state ~= "searching" and e.state ~= "buying" and e.state ~= "bought")
-        if wait and C_Timer and C_Timer.After then C_Timer.After(R.SHOP_SETTLE + 0.05, function() if f:IsShown() then render() end end) end
         r:Show()
     end
     for i = #list + 1, #rows do rows[i]:Hide() end

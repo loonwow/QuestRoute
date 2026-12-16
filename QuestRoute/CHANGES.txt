@@ -1,5 +1,5 @@
-## QuestRoute 1.1.18
-- Auction house shopping list: Buy and Confirm wait a moment before they can be clicked, and Confirm shows the price, so a quick double click can't buy by accident
+## QuestRoute 1.1.19
+- Auction house shopping list: no more Buy button. Shift-click an item to search for it in the auction house, and buy it there
 
 ## QuestRoute 1.1.17
 - The Bags tab is now called Vendor/AH
