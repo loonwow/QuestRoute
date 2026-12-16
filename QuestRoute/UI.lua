@@ -2216,7 +2216,7 @@ function R.ShowCompare(la, lb)
             row:Show()
         else row:Hide() end
     end
-    -- the verdict, and the hit cap (hit past the cap does nothing)
+    -- the verdict, and the hit cap (hit past the melee cap is worth little while questing)
     local notes = {}
     if A.pct and B.pct then
         local better, worse = A, B
@@ -2227,7 +2227,8 @@ function R.ShowCompare(la, lb)
         local now, cap = R.HitNow(), R.HitCap()
         for _, it in ipairs({ A, B }) do
             if it.hit > 0 and now + it.hit > cap then
-                notes[#notes + 1] = format("%s: %.1f%% of its hit would be past your %.1f%% cap (worth nothing).", it.name, now + it.hit - cap, cap)
+                notes[#notes + 1] = format("%s: %.1f%% of its hit would be past your %.1f%% melee cap: worth little while questing "
+                    .. "(spells against bosses and higher-level mobs still use some).", it.name, now + it.hit - cap, cap)
             end
         end
         if #notes < 3 then notes[#notes + 1] = format("%sYour hit now: %.1f%% of %.1f%%. Hit and crit are per 1%%; points = stat x weight.|r", GREY, now, cap) end

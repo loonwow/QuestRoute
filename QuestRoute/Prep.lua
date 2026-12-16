@@ -8,6 +8,7 @@ local ADDON, R = ...
 local format, floor, min, max = string.format, math.floor, math.min, math.max
 
 R.PREP_MIN_DUNGEON_LEVEL = 55      -- dungeons whose range reaches at least this level
+R.BOSS_HIT_CAP = 9                 -- melee hit to stop missing level 63 bosses (Classic's number, not yet checked on Forever)
 R.PREP_PER_SLOT = 3
 
 local prep = { state = "idle", items = {}, done = 0, total = 0, results = {}, spec = nil }
@@ -87,6 +88,22 @@ local function step()
                 prep.done = prep.done - 1
             end
         elseif ratio and ratio > 1.0 and (minLevel or 0) <= 60 then
+            -- hit against level 60 bosses: full value up to the boss cap, little past it (the plain score counts
+            -- every point of hit the same). Base: your hit now, minus what the worn item in that slot gives.
+            local W = prep.weights
+            local wHit = W and W[R.HIT_KEY]
+            if wHit and wHit > 0 and R.HitValue and R.HitNow and R.ItemStats and type(slot) == "number" then
+                local function hitOf(l) local t = l and R.ItemStats(l) return t and t[R.HIT_KEY] or 0 end
+                local hNew, hOld = hitOf(link), hitOf(GetInventoryItemLink and GetInventoryItemLink("player", slot))
+                if hNew ~= hOld then
+                    local base = R.HitNow() - hOld
+                    local cap = R.BOSS_HIT_CAP
+                    local capped = R.HitValue(base + hNew, cap, wHit) - R.HitValue(base + hOld, cap, wHit)
+                    gain = (gain or 0) + capped - wHit * (hNew - hOld)
+                end
+            end
+        end
+        if ratio and ratio > 1.0 and (minLevel or 0) <= 60 and (gain or 0) > 0 then
             local name, fullLink, _, _, _, _, _, _, _, icon = ((C_Item and C_Item.GetItemInfo) or GetItemInfo)(link)
             prep.results[#prep.results + 1] = { id = c.id, link = fullLink or link, name = name, icon = icon, slot = slot,
                 gain = gain or 0, ratio = ratio, empty = empty, source = c.source, minLevel = minLevel or 0, cost = c.cost }

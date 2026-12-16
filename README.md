@@ -3,7 +3,7 @@
 A live questing route and arrow built from Questie's data, plus gear upgrades (auction house and
 quest rewards), a bag helper, and a journal with a zone planner, dungeons, stats and quest-log cleanup. `/qroute`
 
-QuestRoute shows information and advice; you do the actions yourself (see below for the one exception).
+QuestRoute shows information and advice; you do the actions yourself (the one shortcut, auto turn-in, is explained below).
 
 ## Install with WowUp
 1. WowUp 2.24.1 or newer, with your WoW Forever install selected.
@@ -49,17 +49,13 @@ These are also in the game: **More > Tips** on the QuestRoute panel, or **Tips**
   flight master's map; if you don't want that, turn off its flight path automation in RestedXP's settings.
 - The route improves as you play: it learns things like how long escort quests make you wait.
 
-## Made with Blizzard's rules in mind
-QuestRoute was built to stay within Blizzard's Terms of Use and add-on rules. It only uses the add-on tools the
-game itself provides, and it mostly shows information and advice: it never moves your character, buys, or drops
-anything for you. Anything like buying an item or dropping a quest is one click by you per action, the same as
-without the add-on.
+## Is it safe to use?
+It's built to be. QuestRoute only uses the normal add-on tools Blizzard provides, the same ones Questie, RestedXP and
+TradeSkillMaster use. It never moves your character or plays for you, and anything that buys, sells or drops
+something is one click from you.
 
-One convenience is on by default, the same one Questie, Leatrix Plus and RestedXP offer: when you open a quest
-window by talking to an NPC, QuestRoute accepts quests on your route and hands in finished ones. It never picks
-between rewards. Hold Shift to do it yourself, or turn it off in Options > AddOns > QuestRoute.
-
-That's a design goal, not a promise from Blizzard: they decide what's allowed.
+The one shortcut is the auto accept / hand-in described above, the same convenience Questie offers: it only works
+in a quest window you opened, and you can hold Shift or turn it off in Options > AddOns > QuestRoute.
 
 ## What it sends to other players
 Only its version number, so you hear when a big update is out. Copies of QuestRoute share it in the background
