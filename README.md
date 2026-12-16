@@ -1,3 +1,5 @@
+<img src="logo.png" width="96" align="right">
+
 # QuestRoute (WoW Forever)
 
 A live questing route and arrow built from Questie's data, plus gear upgrades (auction house and
