@@ -1,0 +1,25 @@
+# Builds a WowUp-ready release whenever the version in QuestRoute/QuestRoute.toc changes.
+name: Release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and publish if this version has no release yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          VER=$(grep -m1 '^## Version:' QuestRoute/QuestRoute.toc | sed 's/^## Version:[[:space:]]*//' | tr -d '\r')
+          IFACE=$(grep -m1 '^## Interface:' QuestRoute/QuestRoute.toc | sed 's/^## Interface:[[:space:]]*//' | tr -d '\r' | cut -d, -f1)
+          if gh release view "v$VER" >/dev/null 2>&1; then echo "v$VER already released"; exit 0; fi
+          ZIP="QuestRoute-$VER-forever.zip"
+          zip -qr "$ZIP" QuestRoute
+          printf '{"releases":[{"name":"QuestRoute","version":"%s","filename":"%s","nolib":false,"metadata":[{"flavor":"forever","interface":%s}]}]}\n' "$VER" "$ZIP" "$IFACE" > release.json
+          gh release create "v$VER" "$ZIP" release.json --title "QuestRoute $VER" --notes-file QuestRoute/CHANGES.txt
