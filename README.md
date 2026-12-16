@@ -11,15 +11,20 @@ QuestRoute only shows information and advice. You do every action yourself.
 3. After that, new versions show up as Update in WowUp. `/reload` in game after updating.
 
 ## Addons it uses (Forever versions)
-- **Required:** Questie (with QuestieDB).
+- **Required:** Questie (with QuestieDB). The route, quests and objectives all come from its data.
 - **Recommended:** an auction house add-on for price data: TradeSkillMaster or Auctionator. Without one, the Gear
   tab can't list auction house upgrades and bag items show no gold value. With Auctionator, prices come from your
   own scans at the auction house.
 - **Strongly recommended:** TradeSkillMaster with the TSM desktop app, for near-live prices without having to scan
   at the auction house.
-- **Recommended:** RestedXP Guides: flight times and stat weights right away. Without it QuestRoute learns flight
-  masters as you open flight maps and uses its own stat weights.
-- **Optional:** Bagnon, Details, ForeverDungeonJournal (Dungeons page), BugSack or BugTabs (to copy errors).
+- **Recommended:** RestedXP Guides. The free version is all it needs; you don't need to buy or follow a guide.
+  QuestRoute plans its own route from Questie and only reads RestedXP's built-in data: where every flight master
+  is, flight times between them, the flight paths you've learned, and its stat weights for each class (used to
+  judge gear). Without it, QuestRoute learns flight masters as you open flight maps and uses its own stat weights.
+  If you also follow a RestedXP guide, you'll just have two arrows.
+- **Recommended:** ForeverDungeonJournal. It feeds the Dungeons page (which dungeon is worth a run now for its
+  quests' XP and its loot, and which quests to grab before you go), the level 60 gear plan (dungeon drops), and
+  keeps dungeons above your level out of the suggestions.
 
 ## Made with Blizzard's rules in mind
 QuestRoute was built to stay within Blizzard's Terms of Use and add-on rules. It only uses the add-on tools the
