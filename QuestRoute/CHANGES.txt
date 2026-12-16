@@ -1,5 +1,8 @@
+1.1.5
+- Auto-inspect is only on by default for ManaLog users
+
 1.1.4
-- Combat logging and auto-inspect are only on by default for ManaLog users
+- Combat logging is only switched on by default for ManaLog users
 
 1.1.3
 - Auction prices from Auctionator when TradeSkillMaster isn't installed
