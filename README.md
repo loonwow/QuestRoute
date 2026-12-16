@@ -1,11 +1,9 @@
-# QuestRoute + Stats Plus (WoW Forever)
+# QuestRoute (WoW Forever)
 
-**QuestRoute:** a live questing route and arrow built from Questie's data, plus gear upgrades (auction house and
+A live questing route and arrow built from Questie's data, plus gear upgrades (auction house and
 quest rewards), a bag helper, and a journal with a zone planner, dungeons, stats and quest-log cleanup. `/qroute`
 
-**Stats Plus:** an expanded, foldable stats panel on the Character window. `/sp`
-
-Both only show information and advice. You do every action yourself.
+QuestRoute only shows information and advice. You do every action yourself.
 
 ## Install with WowUp
 1. WowUp 2.24.1 or newer, with your WoW Forever install selected.
