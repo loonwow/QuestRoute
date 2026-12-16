@@ -228,7 +228,7 @@ function R.SetupMinimap()
     local obj = ldb:NewDataObject("QuestRoute", {
         type = "launcher",
         text = "QuestRoute",
-        icon = "Interface\\Icons\\INV_Misc_Map_01",
+        icon = "Interface\\AddOns\\QuestRoute\\icon.png",
         OnClick = function(_, button)
             if button == "RightButton" then R.OpenSettings() return end
             local d = R.db()
