@@ -1,0 +1,1 @@
+-- ManaLog (a separate program) fills this file with stats from your combat logs. Empty is fine.

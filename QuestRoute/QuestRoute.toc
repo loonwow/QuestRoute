@@ -1,0 +1,34 @@
+## Interface: 16001
+## Title: QuestRoute
+## Notes: Live questing route from Questie's data and your RestedXP guides. /qroute
+## Version: 1.1.0
+## Author: QuestRoute (built with Claude)
+## Dependencies: Questie
+## OptionalDeps: QuestieDB, RXPGuides, Details, TradeSkillMaster, ForeverDungeonJournal, Bagnon
+## SavedVariables: QuestRouteDB, QuestRoute_Gear
+## SavedVariablesPerCharacter: QuestRouteCharDB
+KB.lua
+Route.lua
+Travel.lua
+ManaLogData.lua
+Solo.lua
+GearSnap.lua
+Extras.lua
+Stats.lua
+Score.lua
+GearItems.lua
+Loadout.lua
+Gear.lua
+Prep.lua
+Swap.lua
+OffSpec.lua
+Planner.lua
+Shop.lua
+Bags.lua
+BagnonRules.lua
+PathData.lua
+Paths.lua
+Arrow.lua
+QuestItem.lua
+UI.lua
+Settings.lua

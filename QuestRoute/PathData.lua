@@ -1,0 +1,2 @@
+-- Walked routes from RestedXP guides: not included in the shared copy (those guides are paid).
+-- Without them, trips are judged by straight-line distance.

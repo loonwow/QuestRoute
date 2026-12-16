@@ -1,0 +1,4 @@
+<Bindings>
+    <Binding name="CLICK QuestRouteItemButton:LeftButton" header="QUESTROUTE" category="ADDONS">
+    </Binding>
+</Bindings>
