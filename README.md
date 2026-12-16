@@ -54,7 +54,8 @@ Questie's), which you can turn off in Options > AddOns > QuestRoute.
 
 ## Update notices
 QuestRoute tells you when a big update is out. Copies of the add-on pass their version number to each other
-through add-on messages (party, raid, guild, and a QuestRouteUpdates channel you'll see in your chat settings).
+through add-on messages, the same way Questie, Details and boss mods talk to each other (party, raid, guild, and a
+QuestRouteUpdates channel you'll see in your chat settings).
 They don't show in chat, and the version number (for example `1.1.13`) is all they carry. If you turn on bug reports (below), your
 errors are sent the same way, only to the name you enter.
 
