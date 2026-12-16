@@ -1,3 +1,6 @@
+## QuestRoute 1.1.18
+- Auction house shopping list: Buy and Confirm wait a moment before they can be clicked, and Confirm shows the price, so a quick double click can't buy by accident
+
 ## QuestRoute 1.1.17
 - The Bags tab is now called Vendor/AH
 - Uses the quest order of your own RestedXP guides as a hint, if you have RestedXP

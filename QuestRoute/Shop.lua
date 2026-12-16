@@ -55,7 +55,7 @@ findAll:SetText("Find all")
 local foot = f:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
 foot:SetJustifyH("LEFT")
 foot:SetPoint("RIGHT", f, "RIGHT", -10, 0)
-foot:SetText("Buy, then Confirm, buys one listing. Bought items arrive in your mailbox.")
+foot:SetText("Find, then Buy, then Confirm (with the price) buys one listing. Each button waits a moment before it can be clicked. Bought items arrive in your mailbox.")
 
 -- ------------------------------------------------------------------- state ---
 local list = {}          -- { pick, state, listing = { auctionID, price, link, value }, note }
@@ -76,7 +76,7 @@ local function makeRow(i)
     if i == 1 then r:SetPoint("TOP", sub, "BOTTOM", 0, -8) else r:SetPoint("TOP", rows[i - 1], "BOTTOM", 0, -2) end
     r.icon = r:CreateTexture(nil, "ARTWORK") r.icon:SetSize(18, 18) r.icon:SetPoint("LEFT")
     r.buy = CreateFrame("Button", nil, r, "UIPanelButtonTemplate")
-    r.buy:SetSize(70, 18)
+    r.buy:SetSize(96, 18)
     r.buy:SetPoint("RIGHT")
     r.price = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     r.price:SetPoint("RIGHT", r.buy, "LEFT", -6, 0)
@@ -166,7 +166,11 @@ end
 -- ------------------------------------------------------------------ buying ---
 --- Buy is two clicks: the first arms the button, the second (Confirm) places one buyout.
 --- PlaceBid needs your click; QuestRoute never calls it any other way.
+R.SHOP_SETTLE = 1.5     -- seconds Buy and Confirm stay greyed after they appear, so a quick double click can't buy
+local function settling(e) return (e.state == "found" or e.state == "pricey" or e.state == "confirm")
+    and GetTime() - (e.changedAt or 0) < R.SHOP_SETTLE end
 function R.ShopClick(e)
+    if settling(e) then return end
     if e.state == "found" or e.state == "pricey" then
         if not e.listing then return end
         if e.listing.price > (GetMoney() or 0) then e.note = "Not enough gold." render() return end
@@ -219,8 +223,13 @@ render = function()
         else
             r.price:SetText("|cffa0a0a0" .. ((e.state == "none" and "none") or (e.state == "searching" and "looking...") or money(it.cost)) .. "|r")
         end
-        r.buy:SetText(LABEL[e.state] or "Find")
-        r.buy:SetEnabled(e.state ~= "searching" and e.state ~= "buying" and e.state ~= "bought")
+        if e.state ~= e.lastState then e.lastState, e.changedAt = e.state, GetTime() end
+        local label = LABEL[e.state] or "Find"
+        if e.state == "confirm" and p and p >= 10000 then label = format("|cffff5555Confirm %dg|r", math.floor(p / 10000)) end
+        r.buy:SetText(label)
+        local wait = settling(e)
+        r.buy:SetEnabled(not wait and e.state ~= "searching" and e.state ~= "buying" and e.state ~= "bought")
+        if wait and C_Timer and C_Timer.After then C_Timer.After(R.SHOP_SETTLE + 0.05, function() if f:IsShown() then render() end end) end
         r:Show()
     end
     for i = #list + 1, #rows do rows[i]:Hide() end
