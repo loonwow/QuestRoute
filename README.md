@@ -53,12 +53,11 @@ QuestRoute only does what Blizzard lets add-ons do: it shows you information and
 selling and dropping quests are always your own clicks. The one exception is auto accept and hand-in (like
 Questie's), which you can turn off in Options > AddOns > QuestRoute.
 
-## What it sends to other players
-Only update announcements: copies of QuestRoute share their version number with each other (party, raid, guild,
-and a chat channel called QuestRouteUpdates) so you hear when a big update is out. Nothing from it shows in your
-chat. You can see the channel by right-clicking your General chat tab > Settings > Channels; like any channel, others in
-it can see your character name. No character, gear,
-quest or location data is shared.
+## Update notices
+QuestRoute tells you when a big update is out. Copies of the add-on pass their version number to each other
+through add-on messages (party, raid, guild, and a QuestRouteUpdates channel you'll see in your chat settings).
+They don't show in chat, and that version number is all they carry. If you turn on bug reports (below), your
+errors are sent the same way, only to the name you enter.
 
 ## Found a bug?
 - **Bug reports (off by default):** in Options > AddOns > QuestRoute, type the character name of whoever shared
