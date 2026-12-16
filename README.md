@@ -18,6 +18,13 @@ QuestRoute only shows information and advice. You do every action yourself.
   masters as you open flight maps and uses its own stat weights.
 - **Optional:** Bagnon, Details, ForeverDungeonJournal (Dungeons page), BugSack or BugTabs (to copy errors).
 
+## Made with Blizzard's rules in mind
+QuestRoute was built to stay within Blizzard's Terms of Use and add-on rules. It only uses the add-on tools the
+game itself provides, and it only shows information and advice: it never moves your character, clicks, buys,
+accepts or drops anything for you. Anything that changes something in game (buying an item, dropping a quest)
+is one click by you per action, the same as without the add-on. That's a design goal, not a promise from
+Blizzard: they decide what's allowed.
+
 ## What it sends to other players
 Only its version number, so you hear when a big update is out. Copies of QuestRoute share it in the background
 (the hidden addon-message channel) with your party, raid and guild, and over a chat channel it joins called
