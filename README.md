@@ -53,11 +53,10 @@ selling and dropping quests are always your own clicks. The one exception is aut
 Questie's), which you can turn off in Options > AddOns > QuestRoute.
 
 ## Update notices
-QuestRoute tells you when a big update is out. Copies of the add-on pass their version number to each other
-through add-on messages, the same way Questie, Details and boss mods talk to each other (party, raid, guild, and a
-QuestRouteUpdates channel you'll see in your chat settings).
-They don't show in chat, and the version number (for example `1.1.13`) is all they carry. If you turn on bug reports (below), your
-errors are sent the same way, only to the name you enter.
+QuestRoute tells you when a big update is out. It sends its version number over WoW's add-on message channel, the
+normal way add-ons like Questie and Details talk to each other (party, raid, guild, and a QuestRouteUpdates channel
+you'll see in your chat settings). Nothing shows in chat, and the version number (for example `1.1.13`) is all it
+sends. If you turn on bug reports (below), errors go the same way, only to the name you enter.
 
 ## Found a bug?
 - **Bug reports (off by default):** in Options > AddOns > QuestRoute, type the character name of whoever shared
