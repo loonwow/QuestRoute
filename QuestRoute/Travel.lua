@@ -1,8 +1,9 @@
 -- QuestRoute travel: how long it takes to get somewhere, walking or by the flight paths you know.
 --
--- Flight masters and flight times come from RestedXP's Forever data while you play (RXP.taxiPos: where each flight
--- master is; RXP.FPDB: seconds between two of them). Without RestedXP, QuestRoute's own copy: flight masters from the
--- flight maps you open, flight times from the flights you take (else an estimate from the distance). The flight paths you know are the ones RestedXP has recorded
+-- Flight masters and flight times come from RestedXP's Forever data when it's installed (RXP.taxiPos: where each
+-- flight master is; RXP.FPDB: seconds between two of them). Without RestedXP, QuestRoute's own copy: flight masters
+-- from the flight maps you open and from Questie's NPC data, flight times from the flights you take (else an estimate
+-- from the distance). The flight paths you know are the ones RestedXP has recorded
 -- for this character, plus every one this addon sees as reachable when you open a flight master's map.
 local ADDON, R = ...
 local sqrt, huge, min = math.sqrt, math.huge, math.min
@@ -35,9 +36,58 @@ local function ownNodes()
     for id, n in pairs(t or {}) do list[#list + 1] = { id = id, x = n.x, y = n.y, inst = n.inst, name = n.name } end
     return list
 end
+-- Flight masters from Questie's NPC database (QuestRoute needs Questie anyway): name and position of every flight
+-- master friendly to you. They carry no flight path number, so they only fill gaps: one that isn't on a flight map
+-- you've opened yet shows up as a flight path you don't know (for the "talk to the flight master" tip).
+local qfm, mergedCache, mergedMine
+local function questieFlightMasters()
+    if qfm then return qfm end
+    local QL = rawget(_G, "QuestieLoader")
+    if not QL then return {} end
+    local okT, T = pcall(QL.ImportModule, QL, "Townsfolk")
+    local okD, DB = pcall(QL.ImportModule, QL, "QuestieDB")
+    local okZ, ZDB = pcall(QL.ImportModule, QL, "ZoneDB")
+    local H = LibStub and LibStub("HereBeDragons-2.0", true)
+    local ids = okT and T and T.townsfolk and T.townsfolk["Flight Master"]
+    if not (ids and okD and DB and DB.GetNPC and okZ and ZDB and H) then return {} end   -- Questie still loading: try later
+    local list = {}
+    for _, id in ipairs(ids) do
+        local ok, npc = pcall(DB.GetNPC, DB, id)
+        if ok and npc and npc.spawns and npc.friendly ~= false then
+            for areaId, spawns in pairs(npc.spawns) do
+                local ui = ZDB:GetUiMapIdByAreaId(areaId)
+                local sp = ui and spawns and spawns[1]
+                if sp and sp[1] and sp[1] >= 0 then
+                    local wx, wy, wi = H:GetWorldCoordinatesFromZone(sp[1] / 100, sp[2] / 100, ui)
+                    if wx then list[#list + 1] = { id = "q" .. id, x = wx, y = wy, inst = wi, name = npc.subName and npc.name or npc.name, questie = true } end
+                end
+            end
+        end
+    end
+    qfm = list
+    return list
+end
+R.QuestieFlightMasters = questieFlightMasters
+
 local function nodes()
     local A = rxp()
-    if not A then return ownNodes() end
+    if not A then
+        -- what your flight maps showed, plus Questie's flight masters that aren't near any of those (kept until a
+        -- flight map adds nodes, so the route planner doesn't redo it on every call)
+        local list = ownNodes()
+        local mine = #list
+        if mergedCache and mergedMine == mine and qfm then return mergedCache end
+        for _, q in ipairs(questieFlightMasters()) do
+            local near = false
+            for i = 1, mine do
+                local n = list[i]
+                if n.inst == q.inst and (n.x - q.x) ^ 2 + (n.y - q.y) ^ 2 < 80 * 80 then near = true break end
+            end
+            if not near then list[#list + 1] = q end
+        end
+        if qfm then mergedCache, mergedMine = list, mine end
+        return list
+    end
     local faction = UnitFactionGroup("player")
     if nodesCache and nodesFaction == faction then return nodesCache end
     local fid = faction == "Alliance" and 1 or 2
@@ -360,6 +410,11 @@ function R.NewFlightFor(p)
 end
 
 --- the nearest flight master you don't know yet within radius yards (whether or not the area is covered)
+--- true when routes can't use flights yet: no RestedXP and no flight master's map opened on this character
+function R.NeedsFlightMap()
+    return not rxp() and not next(R.KnownFlights())
+end
+
 function R.FlightNodesNear(x, y, inst, radius)
     local known = R.KnownFlights()
     local best, bd = nil, radius or 250

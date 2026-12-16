@@ -17,14 +17,13 @@ QuestRoute shows information and advice; you do the actions yourself (the one sh
   own scans at the auction house.
 - **Strongly recommended:** TradeSkillMaster with the TSM desktop app, for near-live prices without having to scan
   at the auction house.
-- **Recommended:** RestedXP Guides. The free version is all it needs; you don't need to buy or follow a guide.
-  QuestRoute plans its own route from Questie and only reads RestedXP's built-in data: where every flight master
-  is, flight times between them, the flight paths you've learned, and its stat weights for each class (used to
-  judge gear). Without it, QuestRoute learns flight masters as you open flight maps and uses its own stat weights.
-  If you also follow a RestedXP guide, you'll just have two arrows.
 - **Recommended:** ForeverDungeonJournal. It feeds the Dungeons page (which dungeon is worth a run now for its
   quests' XP and its loot, and which quests to grab before you go), the level 60 gear plan (dungeon drops), and
   keeps dungeons above your level out of the suggestions.
+- **Optional:** RestedXP Guides (the free version is enough). It gives flight times between flight masters and
+  its stat weights for judging gear from the start. Without it, QuestRoute finds flight masters through Questie,
+  learns flight times as you fly, and uses its own stat weights. Planned: if you own a RestedXP guide, QuestRoute
+  will use the guide's quest order as a hint, while still planning around your own quest log and where you are.
 
 ## Tips
 These are also in the game: **More > Tips** on the QuestRoute panel, or **Tips** beside your quest log.
@@ -41,8 +40,8 @@ These are also in the game: **More > Tips** on the QuestRoute panel, or **Tips**
   replaced quickly, so cheap upgrades are usually the better buy.
 - Quest rewards count as upgrades: the Gear tab won't tell you to buy a slot a quest in your log will fill.
   Rewards you've seen in a quest window are remembered too.
-- Open your **bank** once so the Gear tab knows what's in it, and open a **flight map** once per continent if you
-  don't use RestedXP, so routes can use flights.
+- Open your **bank** once so the Gear tab knows what's in it, and open a **flight master's map** once, so routes know
+  which flight paths you have.
 - The quest item button (use the item a quest needs) can get a key: Key Bindings > AddOns > QuestRoute.
 - Settings, including the minimap button and auto accept / hand-in: Options > AddOns > QuestRoute.
 - QuestRoute never takes a flight for you. RestedXP has its own option to fly you automatically when you open a

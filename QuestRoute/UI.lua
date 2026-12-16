@@ -587,6 +587,9 @@ local function buildTips(force)
             if fp then add(format("|cff66ccffFlight path:|r talk to the flight master at %s (%s)", short(R.FlightName(fp) or "?", 20), yards(fd))) end
         end
         add(R.HandInTip and R.HandInTip())
+        if R.NeedsFlightMap and R.NeedsFlightMap() and UnitLevel("player") >= 10 then
+            add("|cff66ccffFlights:|r open a flight master's map once, so routes can use the flight paths you know")
+        end
         local _, tname, td = R.TrainAdvice(x, y, inst)
         if tname then add(format("%sTrain:|r new ranks at %s (%s)  %s/qroute train|r", GOLD, short(tname, 18), yards(td), DIM)) end
         add(R.GrindTip and R.GrindTip())

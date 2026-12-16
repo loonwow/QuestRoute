@@ -1,3 +1,7 @@
+1.1.12
+- Flight masters from Questie's data, so RestedXP is optional
+- Tracker tip to open a flight master's map once, when routes can't use flights yet
+
 1.1.11
 - Level 60 gear plan: hit is worth full value only up to the boss hit cap (9%)
 - Compare window: hit past your melee cap is "worth little while questing", not "nothing"
