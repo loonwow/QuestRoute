@@ -48,13 +48,10 @@ These are also in the game: **More > Tips** on the QuestRoute panel, or **Tips**
   flight master's map; if you don't want that, turn off its flight path automation in RestedXP's settings.
 - The route improves as you play: it learns things like how long escort quests make you wait.
 
-## Is it safe to use?
-It's built to be. QuestRoute only uses the normal add-on tools Blizzard provides, the same ones Questie, RestedXP and
-TradeSkillMaster use. It never moves your character or plays for you, and anything that buys, sells or drops
-something is one click from you.
-
-The one shortcut is the auto accept / hand-in described above, the same convenience Questie offers: it only works
-in a quest window you opened, and you can hold Shift or turn it off in Options > AddOns > QuestRoute.
+## Blizzard's rules
+QuestRoute only does what Blizzard lets add-ons do: it shows you information and doesn't play for you. Buying,
+selling and dropping quests are always your own clicks. The one exception is auto accept and hand-in (like
+Questie's), which you can turn off in Options > AddOns > QuestRoute.
 
 ## What it sends to other players
 Only update announcements: copies of QuestRoute share their version number with each other (party, raid, guild,
