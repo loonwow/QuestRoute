@@ -2255,6 +2255,7 @@ local TIPS = {
     { "Alt-click", "two pieces of gear (in your bags, on your character, or in the Gear or Bags list) to compare them." },
     { "Max per 1%", "(Gear tab): the most gold you'll pay per 1% of upgrade. Leveling gear is replaced fast, so cheap is usually better." },
     { "Open your bank once", "so the Gear tab knows what's in it." },
+    { "Found a bug?", "Options > AddOns > QuestRoute > Bug reports: type the name of whoever shared QuestRoute with you, and your errors reach them quietly." },
 }
 local function buildTipsWindow()
     TW = CreateFrame("Frame", nil, J)
@@ -2283,11 +2284,59 @@ function R.RenderTips()
     J:SetHeight(40 + h + 4)
 end
 
+-- ----------------------------------------------------------- bug reports ---
+-- Errors other players' copies sent you (only if they filled in your name in their settings). The tab shows only
+-- when there are some.
+local RW
+local RW_LINES = 15
+local function buildReportsWindow()
+    RW = CreateFrame("Frame", nil, J)
+    RW:SetPoint("TOPLEFT", J, "TOPLEFT", 0, -40) RW:SetPoint("RIGHT", J, "RIGHT", 0, 0)
+    RW:SetHeight(10)
+    RW.title = RW:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    RW.title:SetPoint("TOPLEFT", 14, -12)
+    RW.title:SetText("Bug reports")
+    RW.clear = CreateFrame("Button", nil, RW)
+    RW.clear:SetSize(60, 16) RW.clear:SetPoint("TOPRIGHT", -34, -14)
+    RW.clear.text = RW.clear:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    RW.clear.text:SetAllPoints() RW.clear.text:SetJustifyH("RIGHT")
+    RW.clear.text:SetText("|cff66ccffclear|r")
+    RW.clear:SetScript("OnClick", function() if QuestRouteDB then QuestRouteDB.reports = nil end R.ShowJournal("zones", true) end)
+    RW.lines = {}
+    local prev = RW.title
+    for i = 1, RW_LINES do
+        local fs = RW:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        fs:SetJustifyH("LEFT") fs:SetWidth(580)
+        fs:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", 0, i == 1 and -10 or -6)
+        RW.lines[i] = fs
+        prev = fs
+    end
+    RW:Hide()
+end
+function R.RenderReports()
+    if not (RW and RW:IsVisible()) then return end
+    local list = QuestRouteDB and QuestRouteDB.reports or {}
+    local last = RW.title
+    for i, fs in ipairs(RW.lines) do
+        local r = list[i]
+        if r then
+            fs:SetText(format("%s%s  %s  v%s%s|r  %s", GREY, date("%m-%d %H:%M", r.t or 0), r.from or "?", r.v or "?",
+                (r.n or 1) > 1 and format("  x%d", r.n) or "", r.text or ""))
+            fs:Show() last = fs
+        else fs:SetText("") fs:Hide() end
+    end
+    local top = RW:GetTop()
+    local h = (top and last:GetBottom()) and (top - last:GetBottom() + 16) or 200
+    RW:SetHeight(h)
+    J:SetHeight(40 + h + 4)
+end
+function R.ReportsChanged() if R.RenderJournal then pcall(R.RenderJournal) end end
+
 -- ------------------------------------------------------------------ journal ---
 -- One window for what isn't needed while questing: Zones, Dungeons, Stats, Log cleanup (tabs along the top).
 -- The main panel keeps Route, Gear and Bags. Drag to move, Escape or X to close. /qroute journal, zones, dungeons,
 -- stats, cleanup open it on that page.
-local JTABS = { { "zones", "Zones" }, { "dungeons", "Dungeons" }, { "stats", "Stats" }, { "cleanup", "Quest log cleanup" }, { "tips", "Tips" } }
+local JTABS = { { "zones", "Zones" }, { "dungeons", "Dungeons" }, { "stats", "Stats" }, { "cleanup", "Quest log cleanup" }, { "tips", "Tips" }, { "reports", "Bug reports" } }
 local jPage
 buildJournal = function()
     J = CreateFrame("Frame", "QuestRouteJournal", UIParent, "BackdropTemplate")
@@ -2327,6 +2376,7 @@ buildJournal = function()
     buildZoneWindow()
     buildCleanupWindow()
     buildTipsWindow()
+    buildReportsWindow()
     J:SetScript("OnShow", function() if R.RenderJournal then R.RenderJournal() end end)
     J:SetScript("OnHide", function() if R.JournalHosting then R.JournalHosting() end end)
     J:Hide()
@@ -2352,7 +2402,10 @@ end
 
 function R.RenderJournal()
     if not (J and J:IsShown()) then return end
+    local haveReports = QuestRouteDB and QuestRouteDB.reports and #QuestRouteDB.reports > 0
+    if jPage == "reports" and not haveReports then jPage = "zones" end
     for _, b in ipairs(J.jtabs) do
+        if b.key == "reports" then b:SetShown(haveReports and true or false) end
         local on = b.key == jPage
         b.under:SetShown(on)
         b.text:SetTextColor(on and 1 or 0.65, on and 0.82 or 0.65, on and 0 or 0.65)
@@ -2360,9 +2413,13 @@ function R.RenderJournal()
     ZW:SetShown(jPage == "zones")
     CW:SetShown(jPage == "cleanup")
     TW:SetShown(jPage == "tips")
+    RW:SetShown(jPage == "reports")
     R.JournalHosting()
     if jPage == "zones" then R.RenderZoneWindow()
     elseif jPage == "cleanup" then R.RenderCleanup()
+    elseif jPage == "reports" then
+        R.RenderReports()
+        if C_Timer and C_Timer.After then C_Timer.After(0, R.RenderReports) end
     elseif jPage == "tips" then
         R.RenderTips()
         if C_Timer and C_Timer.After then C_Timer.After(0, R.RenderTips) end     -- text heights settle a frame later

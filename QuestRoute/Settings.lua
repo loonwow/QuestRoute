@@ -134,7 +134,7 @@ local function build()
     t:SetText("QuestRoute")
     local sub = page:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     sub:SetPoint("TOPLEFT", t, "BOTTOMLEFT", 0, -6)
-    sub:SetText("Plans your questing route from Questie and RestedXP. Type /qroute help for chat commands.")
+    sub:SetText("Plans your questing route from Questie. Type /qroute help for chat commands.")
     local last = sub
     for i, c in ipairs(CHECKS) do
         local b = CreateFrame("CheckButton", nil, page, "UICheckButtonTemplate")
@@ -170,7 +170,30 @@ local function build()
         R.ArrowPlace()
         pcall(R.RenderTab)
     end)
-    page:SetScript("OnShow", load)
+    -- bug reports: QuestRoute's errors go (hidden) to the character named here; empty = off
+    local bh = page:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    bh:SetPoint("TOPLEFT", reset, "BOTTOMLEFT", 0, -18)
+    bh:SetText("Bug reports")
+    local bt = page:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    bt:SetPoint("TOPLEFT", bh, "BOTTOMLEFT", 0, -4)
+    bt:SetWidth(560) bt:SetJustifyH("LEFT")
+    bt:SetText("Send QuestRoute's errors to this character (leave empty to send nothing). Only the version, file, line and " ..
+               "error text are sent, once per error, as a hidden addon message: nothing shows in chat.")
+    local eb = CreateFrame("EditBox", nil, page, "InputBoxTemplate")
+    eb:SetSize(180, 20)
+    eb:SetPoint("TOPLEFT", bt, "BOTTOMLEFT", 6, -6)
+    eb:SetAutoFocus(false)
+    eb:SetMaxLetters(48)
+    local function saveName(self)
+        local v = (self:GetText() or ""):gsub("%s", "")
+        R.db().reportTo = v ~= "" and v or nil
+        if v ~= "" and R.ReportHook then R.ReportHook() end
+        self:ClearFocus()
+    end
+    eb:SetScript("OnEnterPressed", saveName)
+    eb:SetScript("OnEditFocusLost", saveName)
+    eb:SetScript("OnEscapePressed", function(self) self:SetText(R.db().reportTo or "") self:ClearFocus() end)
+    page:SetScript("OnShow", function() load() eb:SetText(R.db().reportTo or "") end)
     page.OnRefresh = load
 end
 

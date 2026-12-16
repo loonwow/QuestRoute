@@ -1698,3 +1698,92 @@ do
         end
     end)
 end
+
+-- ------------------------------------------------------------ bug reports ---
+-- Off unless a character name is filled in on the settings page ("Send QuestRoute errors to"). Then QuestRoute's own
+-- errors go to that character as a hidden addon whisper (nothing shows in either chat window): only the version, the
+-- file name and line, and the error text, cut to 200 characters with links and colors removed. Each error is sent
+-- once per version. The receiving copy keeps the last 50 in the journal's "Bug reports" page.
+do
+    local PREFIX = "QuestRouteErr"
+    local GetMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or rawget(_G, "GetAddOnMetadata")
+    local ver = GetMeta and GetMeta("QuestRoute", "Version") or "?"
+    local queue, seenNow, hooked = {}, {}, false
+    local function target()
+        local n = QuestRouteDB and QuestRouteDB.reportTo
+        return (type(n) == "string" and n:match("%S")) and n:gsub("%s", "") or nil
+    end
+    local function clean(msg)
+        local s = tostring(msg or "")
+        s = s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|H.-|h", ""):gsub("|h", "")
+        s = s:gsub("%[string \"@?([^\"]-)\"%]", "%1")
+        s = s:gsub("[Uu]sers[/\\][^/\\%s]+", "Users")            -- a Windows user name, should one ever appear
+        s = s:gsub("%a:([/\\])", "%1")                            -- drive letters
+        s = s:gsub("[^%s:]*[/\\]([%w_%-]+%.lua)", "%1")          -- any folder path: keep the file name only
+        s = s:gsub("[\r\n\t]+", " ")
+        return s:sub(1, 200)
+    end
+    function R.ReportError(msg)
+        if not target() then return end
+        local c = clean(msg)
+        if c == "" or seenNow[c] then return end
+        seenNow[c] = true
+        QuestRouteDB = QuestRouteDB or {}
+        QuestRouteDB.reportsSent = QuestRouteDB.reportsSent or {}
+        local key = ver .. "|" .. c
+        if QuestRouteDB.reportsSent[key] then return end
+        QuestRouteDB.reportsSent[key] = true
+        queue[#queue + 1] = c
+    end
+    -- the game's error handler, wrapped only while reports are on: errors from QuestRoute's files are passed on
+    -- here, and everything still goes to the handler that was there before (BugSack, BugTabs or the game's own)
+    local function hook()
+        if hooked or not (geterrorhandler and seterrorhandler) then return end
+        local prev = geterrorhandler()
+        if not prev then return end
+        hooked = true
+        seterrorhandler(function(msg, ...)
+            if type(msg) == "string" and msg:find("QuestRoute", 1, true) then pcall(R.ReportError, msg) end
+            return prev(msg, ...)
+        end)
+    end
+    R.ReportHook = hook
+    local lastErr
+    local f = CreateFrame("Frame")
+    f:RegisterEvent("PLAYER_LOGIN")
+    f:RegisterEvent("CHAT_MSG_ADDON")
+    f:SetScript("OnEvent", function(_, event, prefix, msg, dist, sender)
+        if event == "PLAYER_LOGIN" then
+            if C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix then C_ChatInfo.RegisterAddonMessagePrefix(PREFIX) end
+            if target() then hook() end
+            return
+        end
+        if prefix ~= PREFIX or dist ~= "WHISPER" or type(msg) ~= "string" then return end
+        local v, text = msg:match("^([%d%.]+)|(.+)$")
+        if not v then return end
+        QuestRouteDB = QuestRouteDB or {}
+        local list = QuestRouteDB.reports or {}
+        QuestRouteDB.reports = list
+        local from = tostring(sender or "?"):gsub("%-.*", "")
+        for _, r in ipairs(list) do
+            if r.from == from and r.text == text and r.v == v then r.n, r.t = (r.n or 1) + 1, time() return end
+        end
+        table.insert(list, 1, { t = time(), from = from, v = v, text = text:sub(1, 220), n = 1 })
+        while #list > 50 do table.remove(list) end
+        if R.ReportsChanged then R.ReportsChanged() end
+    end)
+    -- send what's queued, one every 2 seconds; also pick up errors QuestRoute caught itself (R.err)
+    local acc = 0
+    f:SetScript("OnUpdate", function(_, el)
+        acc = acc + el
+        if acc < 2 then return end
+        acc = 0
+        if not target() then return end
+        if R.err and R.err ~= lastErr then lastErr = R.err pcall(R.ReportError, R.err) end
+        local c = table.remove(queue, 1)
+        if c and C_ChatInfo and C_ChatInfo.SendAddonMessage then
+            pcall(C_ChatInfo.SendAddonMessage, PREFIX, ver .. "|" .. c, "WHISPER", target())
+        end
+    end)
+    R.CleanError = clean            -- (for the test harness)
+end

@@ -64,6 +64,9 @@ it can see your character name. No character, gear,
 quest or location data is shared.
 
 ## Found a bug?
-Install BugSack or BugTabs (free, on CurseForge and WowUp). They catch add-on errors quietly instead of popping
-them up mid-fight, and keep them so you can copy the text later. When something goes wrong, say what you were
-doing and what you saw, and include a screenshot or the error text from BugSack or BugTabs.
+- **Bug reports (off by default):** in Options > AddOns > QuestRoute, type the character name of whoever shared
+  QuestRoute with you under "Bug reports". Your copy then sends them QuestRoute's errors in the background: just
+  the version, the file and line, and the error text, once per error. Nothing shows in chat, and it only works
+  while you're both online. Leave the name empty to send nothing.
+- Or install BugSack or BugTabs: they catch errors quietly so you can copy the text.
+- Either way, say what you were doing and what you saw. A screenshot helps.
