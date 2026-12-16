@@ -56,13 +56,16 @@ Questie's), which you can turn off in Options > AddOns > QuestRoute.
 ## Update notices
 QuestRoute tells you when a big update is out. Copies of the add-on pass their version number to each other
 through add-on messages (party, raid, guild, and a QuestRouteUpdates channel you'll see in your chat settings).
-They don't show in chat, and that version number is all they carry. If you turn on bug reports (below), your
+They don't show in chat, and the version number (for example `1.1.13`) is all they carry. If you turn on bug reports (below), your
 errors are sent the same way, only to the name you enter.
 
 ## Found a bug?
 - **Bug reports (off by default):** in Options > AddOns > QuestRoute, type the character name of whoever shared
-  QuestRoute with you under "Bug reports". Your copy then sends them QuestRoute's errors in the background: just
-  the version, the file and line, and the error text, once per error. Nothing shows in chat, and it only works
-  while you're both online. Leave the name empty to send nothing.
+  QuestRoute with you under "Bug reports". Your copy then sends them QuestRoute's errors in the background, once
+  per error, only while you're both online. Leave the name empty to send nothing.
+- Each report is stripped down to what's needed to fix it: the version, the file and line, and the error text
+  (folder paths removed, item links turned into plain names, 200 characters at most). For example:
+  - `1.1.13 | UI.lua:120: attempt to index a nil value (field 'step')`
+  - `1.1.13 | Gear.lua:88: bad argument #1 to 'format' [Thorium Poleaxe]`
 - Or install BugSack or BugTabs: they catch errors quietly so you can copy the text.
 - Either way, say what you were doing and what you saw. A screenshot helps.
