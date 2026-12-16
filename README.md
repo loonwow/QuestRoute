@@ -70,4 +70,4 @@ can go out in the next update.
   - `1.1.13 | UI.lua:120: attempt to index a nil value (field 'step')`
   - `1.1.13 | Gear.lua:88: bad argument #1 to 'format' [Thorium Poleaxe]`
 - Or install BugSack or BugTabs: they catch errors quietly so you can copy the text.
-- Also, it helps if you DM me a screenshot and a description of what happened.
+- Feel free to DM me a description and a screenshot of what's happening.
