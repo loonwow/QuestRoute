@@ -2226,19 +2226,13 @@ end
 -- A page of tips in the journal: things worth knowing that the panel doesn't say. Static text; nothing pops up.
 local TW
 local TIPS = {
-    { "More >", "at the end of the panel's tabs opens this journal: Zones, Dungeons, Stats, Log cleanup and Tips." },
-    { "Zones", "shows where your XP per minute is best, with a recommended box at the top. Click a column header to sort." },
-    { "Quest log:", "with it open, the QuestRoute strip beside it opens Zones, Log cleanup and Tips." },
-    { "Log cleanup", "shows which quests are safe to drop and why. Each Drop button drops one quest." },
-    { "Alt-click", "two items in the Gear or Bags list to compare them side by side." },
-    { "Max per 1%", "on the Gear tab is the most gold you'll pay for each 1% of upgrade. While leveling, gear is replaced quickly, so cheap upgrades are usually the better buy." },
-    { "Quest rewards", "count as upgrades: the Gear tab won't tell you to buy a slot a quest in your log will fill. Rewards you've seen in a quest window are remembered too." },
-    { "Bank and flight maps:", "open your bank once so the Gear tab knows what's in it. Without RestedXP, open a flight map once per continent so routes can use flights." },
-    { "Shift", "while talking to an NPC: accept or hand in quests yourself instead of automatically." },
-    { "Quest item button:", "give it a key in Key Bindings > AddOns > QuestRoute." },
-    { "Settings", "(minimap button, auto accept / hand-in and more): Options > AddOns > QuestRoute." },
-    { "It learns as you play:", "how long escort quests make you wait, flight times, rewards you've seen." },
-    { "Errors?", "BugSack or BugTabs keep them quietly so you can copy the text into a bug report." },
+    { "Auto turn-in:", "talking to an NPC accepts your route's quests and hands in finished ones. Hold Shift to do it yourself, or turn it off in Options > AddOns > QuestRoute." },
+    { "This journal:", "More > on the QuestRoute panel, or the QuestRoute box beside your quest log." },
+    { "Zones:", "where your XP per minute is best. The recommended box is at the top." },
+    { "Log cleanup:", "quests that are safe to drop, and why. One Drop click drops one quest." },
+    { "Alt-click", "two items in the Gear or Bags list to compare them." },
+    { "Max per 1%", "(Gear tab): the most gold you'll pay per 1% of upgrade. Leveling gear is replaced fast, so cheap is usually better." },
+    { "Open your bank once", "so the Gear tab knows what's in it." },
 }
 local function buildTipsWindow()
     TW = CreateFrame("Frame", nil, J)
@@ -2252,7 +2246,7 @@ local function buildTipsWindow()
     for i, t in ipairs(TIPS) do
         local fs = TW:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
         fs:SetJustifyH("LEFT") fs:SetWidth(580)
-        fs:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", 0, i == 1 and -10 or -7)
+        fs:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", 0, i == 1 and -12 or -10)
         fs:SetText(format("|cffffd100%s|r %s", t[1], t[2]))
         TW.lines[i] = fs
         prev = fs

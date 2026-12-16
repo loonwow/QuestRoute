@@ -31,6 +31,8 @@ These are also in the game: **More > Tips** on the QuestRoute panel, or **Tips**
 
 - **More >** at the end of the panel's tabs opens the Journal: Zones (where your XP per minute is best, with a
   recommended box; click a column header to sort), Dungeons, Stats, and Log cleanup.
+- **Auto turn-in:** talking to an NPC accepts your route's quests and hands in finished ones. Hold **Shift** to do it
+  yourself, or turn it off in Options > AddOns > QuestRoute.
 - With the **quest log** open, a small QuestRoute strip beside it opens Zones, Log cleanup and Tips.
 - **Log cleanup** shows which quests are safe to drop and why. Each Drop button drops one quest.
 - **Alt-click** two items in the Gear or Bags list to compare them side by side.
@@ -40,7 +42,6 @@ These are also in the game: **More > Tips** on the QuestRoute panel, or **Tips**
   Rewards you've seen in a quest window are remembered too.
 - Open your **bank** once so the Gear tab knows what's in it, and open a **flight map** once per continent if you
   don't use RestedXP, so routes can use flights.
-- Hold **Shift** when talking to an NPC to accept or hand in quests yourself.
 - The quest item button (use the item a quest needs) can get a key: Key Bindings > AddOns > QuestRoute.
 - Settings, including the minimap button and auto accept / hand-in: Options > AddOns > QuestRoute.
 - QuestRoute never takes a flight for you. RestedXP has its own option to fly you automatically when you open a
