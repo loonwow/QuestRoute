@@ -1,3 +1,6 @@
+1.1.2
+- Update notice also works outside a group or guild: copies share their version number over a quiet chat channel
+
 1.1.1
 - In-game chat notice when a big update is out (heard from a guild or group member with a newer version)
 

@@ -1611,50 +1611,90 @@ function R.ItemQuestLines()
 end
 
 -- ---------------------------------------------------------- update notice ---
--- Addons can't go online, so copies of QuestRoute tell each other their version over the hidden addon channel
--- (party, raid, guild). When a copy hears a newer one, it says so in chat, once per session, and only for a big
--- update: the first two numbers of the version (1.2.x after 1.1.x). Small fixes (1.1.0 to 1.1.1) say nothing.
+-- Addons can't go online, so copies of QuestRoute tell each other their version over the hidden addon channel:
+-- party, raid, guild, and one quiet chat channel of its own (QuestRouteUpdates) so it works whenever two players
+-- with QuestRoute are online on the same realm. Nothing is ever shown from that channel. When a copy hears a newer
+-- version it says so in chat, once per session, and only for a big update: the first two numbers of the version
+-- (1.2.x after 1.1.x). Small fixes (1.1.0 to 1.1.1) say nothing. A copy that hears an older one answers with its
+-- own version (at most every 2 minutes), so whoever logs in second still finds out.
 do
-    local PREFIX = "QuestRoute"
+    local PREFIX, CHANNEL = "QuestRoute", "QuestRouteUpdates"
     local GetMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or rawget(_G, "GetAddOnMetadata")
     local mine = GetMeta and GetMeta("QuestRoute", "Version") or "0"
     local function parts(v)
         local a, b, c = tostring(v):match("^(%d+)%.?(%d*)%.?(%d*)")
         return tonumber(a) or 0, tonumber(b) or 0, tonumber(c) or 0
     end
-    local ma, mb = parts(mine)
+    local ma, mb, mc = parts(mine)
     local told, lastSent = false, {}
-    local function send(channel)
+    local function send(dist, target)
         if not (C_ChatInfo and C_ChatInfo.SendAddonMessage) then return end
-        local now = GetTime()
-        if lastSent[channel] and now - lastSent[channel] < 120 then return end   -- at most once per 2 min per channel
-        lastSent[channel] = now
-        pcall(C_ChatInfo.SendAddonMessage, PREFIX, "v:" .. mine, channel)
+        local key, now = dist .. tostring(target), GetTime()
+        if lastSent[key] and now - lastSent[key] < 120 then return end       -- at most once per 2 min per channel
+        lastSent[key] = now
+        pcall(C_ChatInfo.SendAddonMessage, PREFIX, "v:" .. mine, dist, target)
+    end
+    local function chanId()
+        local id = GetChannelName and GetChannelName(CHANNEL)
+        return (type(id) == "number" and id > 0) and id or nil
     end
     local function announce()
         if IsInGuild() then send("GUILD") end
         if IsInRaid() then send(IsInRaid(LE_PARTY_CATEGORY_INSTANCE) and "INSTANCE_CHAT" or "RAID")
         elseif IsInGroup() then send(IsInGroup(LE_PARTY_CATEGORY_INSTANCE) and "INSTANCE_CHAT" or "PARTY") end
+        local id = chanId()
+        if id then send("CHANNEL", id) end
+    end
+    -- keep the channel out of every chat window: no join notices, no text from anyone who wanders in
+    local function quiet(_, _, ...)
+        for i = 1, select("#", ...) do
+            local v = select(i, ...)
+            if type(v) == "string" and v:find(CHANNEL, 1, true) then return true end
+        end
+        return false
+    end
+    if ChatFrame_AddMessageEventFilter then
+        ChatFrame_AddMessageEventFilter("CHAT_MSG_CHANNEL_NOTICE", quiet)
+        ChatFrame_AddMessageEventFilter("CHAT_MSG_CHANNEL_NOTICE_USER", quiet)
+        ChatFrame_AddMessageEventFilter("CHAT_MSG_CHANNEL", quiet)
+        ChatFrame_AddMessageEventFilter("CHAT_MSG_CHANNEL_JOIN", quiet)
+        ChatFrame_AddMessageEventFilter("CHAT_MSG_CHANNEL_LEAVE", quiet)
+    end
+    local function join()
+        if not chanId() and JoinTemporaryChannel then pcall(JoinTemporaryChannel, CHANNEL) end
+        C_Timer.After(2, function()
+            for i = 1, (NUM_CHAT_WINDOWS or 10) do
+                local cf = _G["ChatFrame" .. i]
+                if cf and ChatFrame_RemoveChannel then pcall(ChatFrame_RemoveChannel, cf, CHANNEL) end
+            end
+            announce()
+        end)
     end
     local f = CreateFrame("Frame")
     f:RegisterEvent("PLAYER_ENTERING_WORLD")
     f:RegisterEvent("GROUP_ROSTER_UPDATE")
     f:RegisterEvent("CHAT_MSG_ADDON")
-    f:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
+    f:SetScript("OnEvent", function(_, event, prefix, msg, dist, sender, isInitialLogin)
         if event == "CHAT_MSG_ADDON" then
             if prefix ~= PREFIX or type(msg) ~= "string" then return end
             local v = msg:match("^v:([%d%.]+)$")
             if not v then return end
-            local a, b = parts(v)
+            local a, b, c = parts(v)
             if not told and (a > ma or (a == ma and b > mb)) then
                 told = true
                 print(format("|cff66ccffQuestRoute:|r version %s is out (you have %s). Update it in WowUp, then /reload.", v, mine))
+            elseif a < ma or (a == ma and (b < mb or (b == mb and c < mc))) then
+                -- they're behind: answer where we heard it, so they hear about the newer version
+                if dist == "CHANNEL" then local id = chanId() if id then send("CHANNEL", id) end
+                elseif dist == "GUILD" or dist == "PARTY" or dist == "RAID" or dist == "INSTANCE_CHAT" then send(dist) end
             end
             return
         end
-        if event == "PLAYER_ENTERING_WORLD" and C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix then
-            C_ChatInfo.RegisterAddonMessagePrefix(PREFIX)
+        if event == "PLAYER_ENTERING_WORLD" then
+            if C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix then C_ChatInfo.RegisterAddonMessagePrefix(PREFIX) end
+            C_Timer.After(15, join)             -- the game's own channels join first
+        else
+            C_Timer.After(3, announce)
         end
-        C_Timer.After(event == "PLAYER_ENTERING_WORLD" and 15 or 3, announce)
     end)
 end

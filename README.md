@@ -18,5 +18,12 @@ QuestRoute only shows information and advice. You do every action yourself.
   masters as you open flight maps and uses its own stat weights.
 - **Optional:** Bagnon, Details, ForeverDungeonJournal (Dungeons page), BugSack or BugTabs (to copy errors).
 
+## What it sends to other players
+Only its version number, so you hear when a big update is out. Copies of QuestRoute share it in the background
+(the hidden addon-message channel) with your party, raid and guild, and over a chat channel it joins called
+**QuestRouteUpdates**. Nothing from that channel is ever shown in your chat; you'll only see it listed in your
+chat settings. No character, gear, quest or location data is sent anywhere, and everything else QuestRoute saves
+stays on your PC.
+
 ## Found a bug?
 Say what you were doing and what you saw. A screenshot or the error text from BugSack/BugTabs helps.
