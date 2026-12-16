@@ -60,7 +60,8 @@ in a quest window you opened, and you can hold Shift or turn it off in Options >
 ## What it sends to other players
 Only update announcements: copies of QuestRoute share their version number with each other (party, raid, guild,
 and a chat channel called QuestRouteUpdates) so you hear when a big update is out. Nothing from it shows in your
-chat. You can see the channel by right-clicking your General chat tab > Settings > Channels. No character, gear,
+chat. You can see the channel by right-clicking your General chat tab > Settings > Channels; like any channel, others in
+it can see your character name. No character, gear,
 quest or location data is shared.
 
 ## Found a bug?
