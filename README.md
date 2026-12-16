@@ -58,11 +58,10 @@ The one shortcut is the auto accept / hand-in described above, the same convenie
 in a quest window you opened, and you can hold Shift or turn it off in Options > AddOns > QuestRoute.
 
 ## What it sends to other players
-Only its version number, so you hear when a big update is out. Copies of QuestRoute share it in the background
-(the hidden addon-message channel) with your party, raid and guild, and over a chat channel it joins called
-**QuestRouteUpdates**. Nothing from that channel is ever shown in your chat; you'll only see it listed in your
-chat settings. Like any chat channel, others in it can see your character's name in its member list. No gear, quest or location data is sent anywhere, and everything else QuestRoute saves
-stays on your PC.
+Only update announcements: copies of QuestRoute share their version number with each other (party, raid, guild,
+and a chat channel called QuestRouteUpdates) so you hear when a big update is out. Nothing from it shows in your
+chat. You can see the channel by right-clicking your General chat tab > Settings > Channels. No character, gear,
+quest or location data is shared.
 
 ## Found a bug?
 Install BugSack or BugTabs (free, on CurseForge and WowUp). They catch add-on errors quietly instead of popping
