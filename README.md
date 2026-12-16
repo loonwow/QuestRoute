@@ -41,4 +41,6 @@ chat settings. No character, gear, quest or location data is sent anywhere, and 
 stays on your PC.
 
 ## Found a bug?
-Say what you were doing and what you saw. A screenshot or the error text from BugSack/BugTabs helps.
+Install BugSack or BugTabs (free, on CurseForge and WowUp). They catch add-on errors quietly instead of popping
+them up mid-fight, and keep them so you can copy the text later. When something goes wrong, say what you were
+doing and what you saw, and include a screenshot or the error text from BugSack or BugTabs.
