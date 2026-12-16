@@ -59,6 +59,9 @@ you'll see in your chat settings). Nothing shows in chat, and the version number
 sends. If you turn on bug reports (below), errors go the same way, only to the name you enter.
 
 ## Found a bug?
+Bug reports are the fastest way to get something fixed: each one shows exactly what broke and where, so the fix
+can go out in the next update.
+
 - **Bug reports (off by default):** in Options > AddOns > QuestRoute, type the character name of whoever shared
   QuestRoute with you (hint: PP Longcocking, Revered Holy Paladin of the Light) under "Bug reports". Your copy then sends them QuestRoute's errors in the background, once
   per error, only while you're both online. Leave the name empty to send nothing.
