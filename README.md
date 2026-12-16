@@ -12,9 +12,7 @@ QuestRoute shows information and advice; you do the actions yourself (the one sh
 
 ## Addons it uses (Forever versions)
 - **Required:** Questie (with QuestieDB). The route, quests and objectives all come from its data.
-- **Recommended:** an auction house add-on for price data: TradeSkillMaster or Auctionator. Without one, the Gear
-  tab can't list auction house upgrades and bag items show no gold value. With Auctionator, prices come from your
-  own scans at the auction house.
+- **Recommended:** an auction house add-on for price data, for example TradeSkillMaster or Auctionator.
 - **Strongly recommended:** TradeSkillMaster with the TSM desktop app, for near-live prices without having to scan
   at the auction house.
 - **Recommended:** ForeverDungeonJournal. It feeds the Dungeons page (which dungeon is worth a run now for its
