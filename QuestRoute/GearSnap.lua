@@ -249,8 +249,15 @@ local function candidate(u)
     if UnitIsVisible and not UnitIsVisible(u) then return false end
     return true, g
 end
+-- on when you've switched it on, or by default for ManaLog users (it collects gear and talents for ManaLog;
+-- without ManaLog nothing reads them, so it stays off)
+local function autoInspectOn()
+    local v = QuestRouteDB and QuestRouteDB.autoInspect
+    if v == nil then return type(QuestRoute_ManaLog) == "table" end
+    return v
+end
 local function autoTick()
-    if QuestRouteDB and QuestRouteDB.autoInspect == false then return end
+    if not autoInspectOn() then return end
     if not (NotifyInspect and CanInspect) then return end
     if InspectFrame and InspectFrame:IsShown() then return end       -- your own inspect window: leave it alone
     if UnitOnTaxi and UnitOnTaxi("player") then return end
@@ -284,7 +291,7 @@ do
 end
 function R.ToggleAutoInspect()
     QuestRouteDB = QuestRouteDB or {}
-    QuestRouteDB.autoInspect = (QuestRouteDB.autoInspect == false)
+    QuestRouteDB.autoInspect = not autoInspectOn()
     print("|cffffd100QuestRoute:|r auto-inspect " .. (QuestRouteDB.autoInspect and "on" or "off"))
 end
 

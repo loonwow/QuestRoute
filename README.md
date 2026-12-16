@@ -26,6 +26,22 @@ QuestRoute shows information and advice; you do the actions yourself (see below 
   quests' XP and its loot, and which quests to grab before you go), the level 60 gear plan (dungeon drops), and
   keeps dungeons above your level out of the suggestions.
 
+## Tips
+- **More >** at the end of the panel's tabs opens the Journal: Zones (where your XP per minute is best, with a
+  recommended box; click a column header to sort), Dungeons, Stats, and Log cleanup.
+- **Log cleanup** shows which quests are safe to drop and why. Each Drop button drops one quest.
+- **Alt-click** two items in the Gear or Bags list to compare them side by side.
+- **Max per 1%** on the Gear tab is the most gold you'll pay for each 1% of upgrade. While leveling, gear gets
+  replaced quickly, so cheap upgrades are usually the better buy.
+- Quest rewards count as upgrades: the Gear tab won't tell you to buy a slot a quest in your log will fill.
+  Rewards you've seen in a quest window are remembered too.
+- Open your **bank** once so the Gear tab knows what's in it, and open a **flight map** once per continent if you
+  don't use RestedXP, so routes can use flights.
+- Hold **Shift** when talking to an NPC to accept or hand in quests yourself.
+- The quest item button (use the item a quest needs) can get a key: Key Bindings > AddOns > QuestRoute.
+- Settings, including the minimap button and auto accept / hand-in: Options > AddOns > QuestRoute.
+- The route improves as you play: it learns things like how long escort quests make you wait.
+
 ## Made with Blizzard's rules in mind
 QuestRoute was built to stay within Blizzard's Terms of Use and add-on rules. It only uses the add-on tools the
 game itself provides, and it mostly shows information and advice: it never moves your character, buys, or drops
