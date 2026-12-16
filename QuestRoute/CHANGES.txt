@@ -1,3 +1,6 @@
+1.1.1
+- In-game chat notice when a big update is out (heard from a guild or group member with a newer version)
+
 1.1.0 (first shared version)
 - Live questing route and arrow built from Questie's data; tracker with one-line objectives
 - Journal window (More > on the panel): Zones planner with recommended zones, Dungeons, Stats, Log cleanup

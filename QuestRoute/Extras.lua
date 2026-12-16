@@ -1609,3 +1609,52 @@ function R.ItemQuestLines()
     end
     return lines
 end
+
+-- ---------------------------------------------------------- update notice ---
+-- Addons can't go online, so copies of QuestRoute tell each other their version over the hidden addon channel
+-- (party, raid, guild). When a copy hears a newer one, it says so in chat, once per session, and only for a big
+-- update: the first two numbers of the version (1.2.x after 1.1.x). Small fixes (1.1.0 to 1.1.1) say nothing.
+do
+    local PREFIX = "QuestRoute"
+    local GetMeta = (C_AddOns and C_AddOns.GetAddOnMetadata) or rawget(_G, "GetAddOnMetadata")
+    local mine = GetMeta and GetMeta("QuestRoute", "Version") or "0"
+    local function parts(v)
+        local a, b, c = tostring(v):match("^(%d+)%.?(%d*)%.?(%d*)")
+        return tonumber(a) or 0, tonumber(b) or 0, tonumber(c) or 0
+    end
+    local ma, mb = parts(mine)
+    local told, lastSent = false, {}
+    local function send(channel)
+        if not (C_ChatInfo and C_ChatInfo.SendAddonMessage) then return end
+        local now = GetTime()
+        if lastSent[channel] and now - lastSent[channel] < 120 then return end   -- at most once per 2 min per channel
+        lastSent[channel] = now
+        pcall(C_ChatInfo.SendAddonMessage, PREFIX, "v:" .. mine, channel)
+    end
+    local function announce()
+        if IsInGuild() then send("GUILD") end
+        if IsInRaid() then send(IsInRaid(LE_PARTY_CATEGORY_INSTANCE) and "INSTANCE_CHAT" or "RAID")
+        elseif IsInGroup() then send(IsInGroup(LE_PARTY_CATEGORY_INSTANCE) and "INSTANCE_CHAT" or "PARTY") end
+    end
+    local f = CreateFrame("Frame")
+    f:RegisterEvent("PLAYER_ENTERING_WORLD")
+    f:RegisterEvent("GROUP_ROSTER_UPDATE")
+    f:RegisterEvent("CHAT_MSG_ADDON")
+    f:SetScript("OnEvent", function(_, event, prefix, msg, channel, sender)
+        if event == "CHAT_MSG_ADDON" then
+            if prefix ~= PREFIX or type(msg) ~= "string" then return end
+            local v = msg:match("^v:([%d%.]+)$")
+            if not v then return end
+            local a, b = parts(v)
+            if not told and (a > ma or (a == ma and b > mb)) then
+                told = true
+                print(format("|cff66ccffQuestRoute:|r version %s is out (you have %s). Update it in WowUp, then /reload.", v, mine))
+            end
+            return
+        end
+        if event == "PLAYER_ENTERING_WORLD" and C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix then
+            C_ChatInfo.RegisterAddonMessagePrefix(PREFIX)
+        end
+        C_Timer.After(event == "PLAYER_ENTERING_WORLD" and 15 or 3, announce)
+    end)
+end
