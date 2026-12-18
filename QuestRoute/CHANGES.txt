@@ -1,6 +1,6 @@
 ## QuestRoute 1.2.0: The Auction House Incident
-- The shopping list's Find button was secretly moonlighting as a Buy button. One enthusiastic double-click later, a
-  certain Revered Holy Paladin of the Light owned something he very much did not want. The button has been fired.
+- The shopping list's Find button was secretly doubling as a Buy button, so a fast double-click could buy something by
+  accident. It only searches now.
 - Shift-click an item in the list to search for it in the auction house, then buy things on purpose, like a
   civilized adventurer.
 
